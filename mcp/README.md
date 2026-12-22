@@ -1,7 +1,7 @@
 # PDFCog MCP server
 
 A hosted MCP server (Streamable HTTP, no sessions): `https://api.pdfcog.com/mcp`. Every PDFCog operation
-(51 of them) is a tool, plus `pdf_job_status`, `pdfcog_usage` and `list_templates`. The server itself is
+(51 of them) is a tool, plus `pdf_job_status`, `pdfcog_usage`, `list_templates` and `save_template`. The server itself is
 not in this repo; this folder holds client configuration. Full guide: <https://pdfcog.com/docs/mcp/>.
 
 Sign-in is your PDFCog account through OAuth (nothing to copy) or an API key in the `Authorization`

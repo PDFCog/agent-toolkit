@@ -26,7 +26,7 @@ Runnable: [`examples/invoice_to_json.py`](../examples/invoice_to_json.py).
   several different totals). Send it to a person. `null` is never a guess.
 
 `true` is not a guarantee. On our test sets about 1 in 870, local-engine runs clean invoices passed with a wrong value; see the
-[benchmark](https://github.com/pdfcog/invoice-benchmark). Spot-check a sample.
+[benchmark](https://github.com/PDFCog/invoice-benchmark). Spot-check a sample.
 
 ## Scans
 

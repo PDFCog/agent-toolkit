@@ -31,7 +31,7 @@ python3 examples/invoice_to_json.py
 
 ## Related
 
-- [Invoice benchmark](https://github.com/pdfcog/invoice-benchmark): how we test the invoice reader, with data and a scorer.
+- [Invoice benchmark](https://github.com/PDFCog/invoice-benchmark): how we test the invoice reader, with data and a scorer.
 - [n8n node](https://github.com/ricksr/n8n-nodes-pdfcog) (`n8n-nodes-pdfcog` on npm).
 - Docs: <https://pdfcog.com/docs/>
 
