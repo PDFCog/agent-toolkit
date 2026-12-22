@@ -1,0 +1,12 @@
+{
+  "inputs": [
+    { "type": "promptString", "id": "pdfcog-key", "description": "PDFCog API key", "password": true }
+  ],
+  "servers": {
+    "pdfcog": {
+      "type": "http",
+      "url": "https://api.pdfcog.com/mcp",
+      "headers": { "Authorization": "Bearer ${input:pdfcog-key}" }
+    }
+  }
+}

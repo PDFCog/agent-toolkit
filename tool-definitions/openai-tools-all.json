@@ -1,0 +1,3397 @@
+[
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_protect",
+   "description": "Encrypt a PDF with a password (AES-256). Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "password": {
+      "type": "string"
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "password"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_unlock",
+   "description": "Remove password encryption when you know the password. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "password": {
+      "type": "string"
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "password"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_repair",
+   "description": "Rebuild a damaged PDF structure with qpdf. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_merge",
+   "description": "Join two to 20 PDFs into one, in the order the file parts are sent. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "files": {
+      "type": "array",
+      "description": "One entry per PDF, in the order they should appear.",
+      "items": {
+       "type": "object",
+       "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+       "required": [
+        "base64"
+       ],
+       "properties": {
+        "base64": {
+         "type": "string",
+         "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+        },
+        "name": {
+         "type": "string",
+         "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+        }
+       }
+      },
+      "minItems": 2,
+      "maxItems": 20
+     },
+     "urls": {
+      "type": "array",
+      "description": "Instead of files: public http or https addresses, in order (ports 80 and 443, up to 5 redirects). The downloads together count against the upload size limit. Send files or urls, not both.",
+      "items": {
+       "type": "string",
+       "format": "uri"
+      }
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_split",
+   "description": "Split a PDF into one file per page, or one per page range in `pages`. Returns a ZIP. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "pages": {
+      "type": "string",
+      "description": "Optional ranges such as 1-3,4,5-9. Each range becomes one PDF; omit for one PDF per page."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_extract_pages",
+   "description": "Keep only the listed pages, in the order given (for example 1-3,7). Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "pages": {
+      "type": "string",
+      "description": "Pages to keep, in the order wanted, such as 1-3,7."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "pages"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_delete_pages",
+   "description": "Remove the listed pages (for example 2,5-6). At least one page must remain. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "pages": {
+      "type": "string",
+      "description": "Pages to remove, such as 2,5-6. At least one page must remain."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "pages"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_rotate",
+   "description": "Rotate pages clockwise by 90, 180 or 270 degrees; all pages unless `pages` is given. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "angle": {
+      "type": "integer",
+      "description": "Clockwise degrees: 90, 180 or 270 (-90 also accepted)."
+     },
+     "pages": {
+      "type": "string",
+      "description": "Optional pages to rotate; all pages when omitted."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "angle"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_to_text",
+   "description": "Extract the text of a PDF (pdftotext). Plain text with a form feed between pages, or JSON per page. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "pages": {
+      "type": "string",
+      "description": "Optional pages, such as 1-3,5 or all."
+     },
+     "format": {
+      "type": "string",
+      "description": "text (default, form feed between pages) or json (per page)."
+     },
+     "layout": {
+      "type": "boolean",
+      "description": "true keeps the visual layout of the page."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_to_image",
+   "description": "Render pages to PNG, JPG, WebP or TIFF (pdftoppm), up to 20 pages per request. One page returns the image; several return a ZIP, or for tiff one multi-page TIFF. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "pages": {
+      "type": "string",
+      "description": "Optional pages, default all; at most 20 per request."
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "png",
+       "jpg",
+       "webp",
+       "tiff"
+      ],
+      "description": "png (default), jpg, webp or tiff. jpeg and tif are read as jpg and tiff."
+     },
+     "dpi": {
+      "type": "integer",
+      "description": "30 to 200, default 100."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_info",
+   "description": "Return page count, page sizes, encryption status and document properties as JSON. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_from_image",
+   "description": "Make one PDF from 1 to 20 JPEG or PNG images, one page each, in the order the file parts are sent. Photos are turned upright from their EXIF rotation. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "files": {
+      "type": "array",
+      "description": "One entry per image (JPEG or PNG, not interlaced), in page order. A PNG can have up to 25 megapixels.",
+      "items": {
+       "type": "object",
+       "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+       "required": [
+        "base64"
+       ],
+       "properties": {
+        "base64": {
+         "type": "string",
+         "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+        },
+        "name": {
+         "type": "string",
+         "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+        }
+       }
+      },
+      "minItems": 1,
+      "maxItems": 20
+     },
+     "urls": {
+      "type": "array",
+      "description": "Instead of files: public http or https addresses, in order (ports 80 and 443, up to 5 redirects). The downloads together count against the upload size limit. Send files or urls, not both.",
+      "items": {
+       "type": "string",
+       "format": "uri"
+      }
+     },
+     "pageSize": {
+      "type": "string",
+      "enum": [
+       "auto",
+       "a4",
+       "letter"
+      ],
+      "default": "auto",
+      "description": "auto: the page takes the image's shape, one pixel per point, scaled down when larger than A4. a4 or letter: the image is fitted on that page and centred."
+     },
+     "orientation": {
+      "type": "string",
+      "enum": [
+       "auto",
+       "portrait",
+       "landscape"
+      ],
+      "default": "auto",
+      "description": "For a4 and letter. auto follows each image's shape."
+     },
+     "margin": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 144,
+      "default": 0,
+      "description": "White space around the image, in points (72 points are one inch)."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_from_html",
+   "description": "Print an HTML document to PDF with Chromium: your CSS and JavaScript run, with paper size, margins, header and footer. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "html": {
+      "type": "string",
+      "description": "The HTML document as text, up to 5 MiB. Send this or file."
+     },
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "pageSize": {
+      "type": "string",
+      "enum": [
+       "a4",
+       "letter",
+       "legal",
+       "a3",
+       "a5"
+      ],
+      "default": "a4"
+     },
+     "orientation": {
+      "type": "string",
+      "enum": [
+       "portrait",
+       "landscape"
+      ],
+      "default": "portrait"
+     },
+     "margin": {
+      "type": "string",
+      "default": "10mm",
+      "description": "One to four sizes as in CSS (top, right, bottom, left), each with a unit: mm, cm, in, pt or px. For example 10mm or \"0.5in 1in\". At most 4 inches each."
+     },
+     "printBackground": {
+      "type": "boolean",
+      "default": true,
+      "description": "Print background colours and images."
+     },
+     "scale": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 2,
+      "default": 1
+     },
+     "header": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "HTML printed at the top of every page. Elements with the class pageNumber, totalPages, date, title or url are filled in. Leave room for it with a top margin."
+     },
+     "footer": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "HTML printed at the bottom of every page, with the same classes as header."
+     },
+     "mediaType": {
+      "type": "string",
+      "enum": [
+       "print",
+       "screen"
+      ],
+      "default": "print",
+      "description": "Which CSS media rules apply."
+     },
+     "waitFor": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "default": 0,
+      "description": "Extra milliseconds to wait after the page has loaded, for content that scripts add late."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_from_url",
+   "description": "Print a public web page to PDF with Chromium, with paper size, margins, header and footer. Private and internal addresses are refused. Runs as a job on the worker. Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "An http or https address on the public internet, on port 80 or 443, without a user name or password."
+     },
+     "pageSize": {
+      "type": "string",
+      "enum": [
+       "a4",
+       "letter",
+       "legal",
+       "a3",
+       "a5"
+      ],
+      "default": "a4"
+     },
+     "orientation": {
+      "type": "string",
+      "enum": [
+       "portrait",
+       "landscape"
+      ],
+      "default": "portrait"
+     },
+     "margin": {
+      "type": "string",
+      "default": "10mm",
+      "description": "One to four sizes as in CSS (top, right, bottom, left), each with a unit: mm, cm, in, pt or px. For example 10mm or \"0.5in 1in\". At most 4 inches each."
+     },
+     "printBackground": {
+      "type": "boolean",
+      "default": true,
+      "description": "Print background colours and images."
+     },
+     "scale": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 2,
+      "default": 1
+     },
+     "header": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "HTML printed at the top of every page. Elements with the class pageNumber, totalPages, date, title or url are filled in. Leave room for it with a top margin."
+     },
+     "footer": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "HTML printed at the bottom of every page, with the same classes as header."
+     },
+     "mediaType": {
+      "type": "string",
+      "enum": [
+       "print",
+       "screen"
+      ],
+      "default": "print",
+      "description": "Which CSS media rules apply."
+     },
+     "waitFor": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "default": 0,
+      "description": "Extra milliseconds to wait after the page has loaded, for content that scripts add late."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "url"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_from_markdown",
+   "description": "Turn Markdown (GitHub flavour: tables, task lists, code blocks) into a styled PDF, with paper size, margins, header and footer. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "markdown": {
+      "type": "string",
+      "description": "The Markdown text, up to 5 MiB. Send this or file."
+     },
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "pageSize": {
+      "type": "string",
+      "enum": [
+       "a4",
+       "letter",
+       "legal",
+       "a3",
+       "a5"
+      ],
+      "default": "a4"
+     },
+     "orientation": {
+      "type": "string",
+      "enum": [
+       "portrait",
+       "landscape"
+      ],
+      "default": "portrait"
+     },
+     "margin": {
+      "type": "string",
+      "default": "10mm",
+      "description": "One to four sizes as in CSS (top, right, bottom, left), each with a unit: mm, cm, in, pt or px. For example 10mm or \"0.5in 1in\". At most 4 inches each."
+     },
+     "printBackground": {
+      "type": "boolean",
+      "default": true,
+      "description": "Print background colours and images."
+     },
+     "scale": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 2,
+      "default": 1
+     },
+     "header": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "HTML printed at the top of every page. Elements with the class pageNumber, totalPages, date, title or url are filled in. Leave room for it with a top margin."
+     },
+     "footer": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "HTML printed at the bottom of every page, with the same classes as header."
+     },
+     "mediaType": {
+      "type": "string",
+      "enum": [
+       "print",
+       "screen"
+      ],
+      "default": "print",
+      "description": "Which CSS media rules apply."
+     },
+     "waitFor": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "default": 0,
+      "description": "Extra milliseconds to wait after the page has loaded, for content that scripts add late."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_from_office",
+   "description": "Convert a Word, Excel, PowerPoint, OpenDocument, RTF, CSV or plain text file to PDF (LibreOffice). Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_ocr",
+   "description": "Make a scanned PDF searchable (Tesseract), up to 20 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "language": {
+      "type": "string",
+      "description": "eng (default)."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_compress",
+   "description": "Make a PDF smaller. Images are scaled to the resolution the page needs and photos and scans are stored as JPEG; text, fonts, vector drawings, links and form fields stay as they are. The result is never larger than the upload. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "level": {
+      "type": "string",
+      "enum": [
+       "light",
+       "balanced",
+       "strong"
+      ],
+      "description": "balanced (default): images to 150 dpi, JPEG quality 75. strong: 100 dpi, quality 55. light: repack only, no image is changed."
+     },
+     "dpi": {
+      "type": "integer",
+      "minimum": 72,
+      "maximum": 300,
+      "description": "Replaces the level's image resolution. Measured at the size each image is drawn on its page. Not with level light."
+     },
+     "quality": {
+      "type": "integer",
+      "minimum": 30,
+      "maximum": 95,
+      "description": "Replaces the level's JPEG quality. Not with level light."
+     },
+     "grayscale": {
+      "type": "boolean",
+      "description": "true stores colour images in grey. Not with level light."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_watermark",
+   "description": "Put a text or image watermark on every page, or on the pages listed, in the position the reader sees on rotated and cropped pages too. Text stays text (Helvetica, Latin characters); an image is stored once however many pages it is on. Up to 5000 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 200,
+      "description": "The watermark text. Latin letters, digits and common punctuation (WinAnsi). Send text or image, not both."
+     },
+     "image": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "pages": {
+      "type": "string",
+      "description": "Pages to mark, e.g. 1-3,5. Default all."
+     },
+     "position": {
+      "type": "string",
+      "enum": [
+       "center",
+       "top-left",
+       "top-center",
+       "top-right",
+       "center-left",
+       "center-right",
+       "bottom-left",
+       "bottom-center",
+       "bottom-right",
+       "tile"
+      ],
+      "default": "center"
+     },
+     "opacity": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1,
+      "default": 0.3
+     },
+     "rotation": {
+      "type": "number",
+      "minimum": -180,
+      "maximum": 180,
+      "description": "Degrees anticlockwise. Default 45 for centred or tiled text, otherwise 0."
+     },
+     "fontSize": {
+      "type": "number",
+      "minimum": 6,
+      "maximum": 300,
+      "description": "Text only, in points. Default sized to each page."
+     },
+     "color": {
+      "type": "string",
+      "pattern": "^#?[0-9a-fA-F]{6}$",
+      "default": "#808080",
+      "description": "Text only."
+     },
+     "scale": {
+      "type": "number",
+      "minimum": 0.05,
+      "maximum": 1,
+      "default": 0.5,
+      "description": "Image only: the image's width as a share of the page width."
+     },
+     "layer": {
+      "type": "string",
+      "enum": [
+       "over",
+       "under"
+      ],
+      "default": "over"
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_page_numbers",
+   "description": "Number the pages of a PDF, with your own wording such as \"Page {n} of {total}\", in the corner the reader sees on rotated and cropped pages too. The numbers are real text. Up to 5000 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "format": {
+      "type": "string",
+      "maxLength": 80,
+      "default": "{n}",
+      "description": "{n} is the page number (required), {total} the document's page count."
+     },
+     "position": {
+      "type": "string",
+      "enum": [
+       "bottom-center",
+       "bottom-left",
+       "bottom-right",
+       "top-left",
+       "top-center",
+       "top-right"
+      ],
+      "default": "bottom-center"
+     },
+     "start": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 999999,
+      "default": 1,
+      "description": "The number on the first numbered page."
+     },
+     "pages": {
+      "type": "string",
+      "description": "Pages that get a number, e.g. 2-10. Default all. Numbering counts only these pages."
+     },
+     "fontSize": {
+      "type": "number",
+      "minimum": 6,
+      "maximum": 48,
+      "default": 10
+     },
+     "color": {
+      "type": "string",
+      "pattern": "^#?[0-9a-fA-F]{6}$",
+      "default": "#000000"
+     },
+     "margin": {
+      "type": "number",
+      "minimum": 0,
+      "maximum": 144,
+      "default": 36,
+      "description": "Points from the page edge."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_form_fields",
+   "description": "List the fillable fields of a PDF form as JSON: fully qualified name, type, current value, the options a radio group, choice field or checkbox takes, required, read-only, multi-line, maximum length and page. A PDF without a form gives an empty list. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_fill_form",
+   "description": "Fill the fields of a PDF form. Every value is drawn into the field, so it shows in every viewer and in print; checkboxes and radio groups take their real on values; unknown field names are reported with the closest real ones. flatten=true turns the values into page content and removes the form. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "fields": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "Field name to value, at most 2000 entries and 64 KiB of JSON. A JSON string holding such an object is accepted too."
+     },
+     "flatten": {
+      "type": "boolean"
+     },
+     "strict": {
+      "type": "boolean",
+      "default": true
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "fields"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_add_form_fields",
+   "description": "Make a PDF fillable: add form fields (text, checkbox, radio group, dropdown, list, signature) at positions in points from the top-left corner of the page as it is shown. Each field is drawn, so it shows in every viewer and in print, and can be filled with fill-form. Up to 200 fields and 5000 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address of the PDF. Send file or url, not both."
+     },
+     "fields": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 200,
+      "description": "Fields to add (256 KiB of JSON at most).",
+      "items": {
+       "type": "object",
+       "required": [
+        "type",
+        "name"
+       ],
+       "properties": {
+        "type": {
+         "type": "string",
+         "enum": [
+          "text",
+          "checkbox",
+          "radio",
+          "dropdown",
+          "list",
+          "signature"
+         ]
+        },
+        "name": {
+         "type": "string",
+         "description": "1 to 128 characters, no dots, unique in the form."
+        },
+        "page": {
+         "type": "integer",
+         "minimum": 1,
+         "description": "Default 1."
+        },
+        "x": {
+         "type": "number",
+         "description": "Points from the left edge of the page as shown. Not for radio (each option has its own)."
+        },
+        "y": {
+         "type": "number",
+         "description": "Points from the top edge of the page as shown."
+        },
+        "width": {
+         "type": "number",
+         "description": "Points. Required except for checkbox and radio (14)."
+        },
+        "height": {
+         "type": "number"
+        },
+        "required": {
+         "type": "boolean"
+        },
+        "readOnly": {
+         "type": "boolean"
+        },
+        "tooltip": {
+         "type": "string"
+        },
+        "borderColor": {
+         "type": "string",
+         "description": "Hex like #808080 (default; black for buttons and signature), or \"none\"."
+        },
+        "backgroundColor": {
+         "type": "string",
+         "description": "Hex; none by default."
+        },
+        "value": {
+         "type": "string",
+         "description": "Default value: text, the chosen radio option, or a dropdown or list option."
+        },
+        "fontSize": {
+         "type": "number",
+         "description": "text, dropdown, list: 0 (default) fits the box, or 2 to 300."
+        },
+        "color": {
+         "type": "string",
+         "description": "Text colour, hex."
+        },
+        "multiline": {
+         "type": "boolean"
+        },
+        "maxLength": {
+         "type": "integer"
+        },
+        "align": {
+         "type": "string",
+         "enum": [
+          "left",
+          "center",
+          "right"
+         ]
+        },
+        "checked": {
+         "type": "boolean",
+         "description": "checkbox: checked when the form opens."
+        },
+        "editable": {
+         "type": "boolean",
+         "description": "dropdown: allow typed values."
+        },
+        "options": {
+         "type": "array",
+         "description": "dropdown, list: 1 to 100 strings. radio: 2 to 100 objects {\"value\", \"x\", \"y\"}, optional \"page\", \"width\", \"height\".",
+         "items": {}
+        }
+       }
+      }
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "fields"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_barcode",
+   "description": "Make a barcode or QR code (15 symbologies) as PNG, SVG or a one-page vector PDF. Content is checked per symbology: a missing EAN or UPC check digit is added, a wrong one is refused with the right digit. Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "text": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 2000
+     },
+     "type": {
+      "type": "string",
+      "enum": [
+       "qrcode",
+       "datamatrix",
+       "pdf417",
+       "azteccode",
+       "code128",
+       "code39",
+       "code93",
+       "ean13",
+       "ean8",
+       "upca",
+       "upce",
+       "itf14",
+       "interleaved2of5",
+       "gs1-128",
+       "codabar"
+      ],
+      "default": "qrcode"
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "png",
+       "svg",
+       "pdf"
+      ],
+      "default": "png"
+     },
+     "scale": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 10,
+      "default": 3
+     },
+     "height": {
+      "type": "number",
+      "minimum": 5,
+      "maximum": 50
+     },
+     "includeText": {
+      "type": "boolean"
+     },
+     "color": {
+      "type": "string",
+      "pattern": "^#[0-9a-fA-F]{6}$"
+     },
+     "background": {
+      "type": "string",
+      "description": "#rrggbb or transparent."
+     },
+     "margin": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 50
+     },
+     "errorCorrection": {
+      "type": "string",
+      "enum": [
+       "L",
+       "M",
+       "Q",
+       "H"
+      ]
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "text"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_read_barcodes",
+   "description": "Find and decode the barcodes and QR codes in a PDF (up to 20 pages) or a PNG or JPEG image. Returns JSON with each code's page, type, text and position. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data. Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "pages": {
+      "type": "string"
+     },
+     "types": {
+      "type": "string",
+      "description": "Optional, comma separated; all types when left out. Any of: qrcode, datamatrix, pdf417, azteccode, code128, code39, code93, ean13, ean8, upca, upce, itf14, interleaved2of5, gs1-128, codabar, microqr, rmqr, micropdf417, maxicode, databar, databar-expanded, databar-limited."
+     },
+     "dpi": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 300
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_find_text",
+   "description": "Search a PDF's text for a word, a phrase or a regular expression. Returns JSON with each match's page, text, box in PDF points (from the top left of the page) and the line it is on; up to 10,000 matches over up to 300 pages. A scanned PDF has no text to search: run ocr first. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data. Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "text": {
+      "type": "string",
+      "description": "What to find, 1 to 500 characters. Without regex, spaces match any spacing or a line break and the case is ignored unless caseSensitive is true."
+     },
+     "regex": {
+      "type": "boolean",
+      "description": "true reads text as a regular expression in Python re syntax (MULTILINE, so ^ and $ match at line ends). A pattern that runs for more than 10 seconds is stopped (invalid_regex). Default false."
+     },
+     "caseSensitive": {
+      "type": "boolean",
+      "description": "Default false."
+     },
+     "pages": {
+      "type": "string",
+      "description": "e.g. 1-3,7. Default: the first 300 pages."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "text"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_find_tables",
+   "description": "Find the tables in a PDF and return each one's page, box in PDF points and its rows of cell text as JSON, over up to 100 pages. Works on PDFs with a text layer whose tables have ruling lines, or with strategy=text whose columns are clearly aligned; a scanned PDF needs ocr first. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data. Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "pages": {
+      "type": "string"
+     },
+     "strategy": {
+      "type": "string",
+      "enum": [
+       "lines",
+       "text"
+      ]
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_split_by_text",
+   "description": "Split a PDF into parts that each start at a page containing a text or a regular expression, such as every page that says \"Invoice number\". Pages before the first such page form a part of their own. Returns a ZIP of PDFs (at most 100 parts; PDFs of up to 300 pages). A scanned PDF needs ocr first. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "text": {
+      "type": "string",
+      "description": "What to find, 1 to 500 characters. Without regex, spaces match any spacing or a line break and the case is ignored unless caseSensitive is true."
+     },
+     "regex": {
+      "type": "boolean",
+      "description": "true reads text as a regular expression in Python re syntax (MULTILINE, so ^ and $ match at line ends). A pattern that runs for more than 10 seconds is stopped (invalid_regex). Default false."
+     },
+     "caseSensitive": {
+      "type": "boolean",
+      "description": "Default false."
+     },
+     "excludeKeyPages": {
+      "type": "boolean",
+      "description": "true leaves out the pages where a part starts (separator sheets). Default false."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "text"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_split_by_barcode",
+   "description": "Split a PDF into parts that each start at a page with a barcode or QR code, such as scanned batches with separator sheets; optionally only codes of some types or with a given value. Pages before the first such page form a part of their own. Returns a ZIP of PDFs (at most 100 parts; PDFs of up to 100 pages). Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "value": {
+      "type": "string"
+     },
+     "regex": {
+      "type": "boolean"
+     },
+     "types": {
+      "type": "string",
+      "description": "Optional, comma separated; all types when left out. Any of: qrcode, datamatrix, pdf417, azteccode, code128, code39, code93, ean13, ean8, upca, upce, itf14, interleaved2of5, gs1-128, codabar, microqr, rmqr, micropdf417, maxicode, databar, databar-expanded, databar-limited."
+     },
+     "dpi": {
+      "type": "integer",
+      "minimum": 100,
+      "maximum": 300
+     },
+     "excludeKeyPages": {
+      "type": "boolean"
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_to_json",
+   "description": "Read a PDF as structured JSON: for each page its size, the text lines with their position, size and font size, and the tables found as rows of cell text. Positions are in points from the top left of the page. metadata=true adds the document properties. Up to 50 pages per request. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data. Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "pages": {
+      "type": "string",
+      "description": "e.g. 1-3,7. Up to 50 pages per request. Default: the first 50 pages."
+     },
+     "metadata": {
+      "type": "boolean",
+      "default": false,
+      "description": "true adds metadata: title, author, subject, keywords, creator, producer, created and modified (ISO 8601), pdfVersion and hasForm."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_to_csv",
+   "description": "Turn the tables of a PDF into CSV: all tables of the pages read, one after another with a blank line between, or the one you name. A PDF with no ruled table comes back as its text lines split into cells at wide gaps, and the X-Table-Source header says text-lines. Up to 50 pages per request. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "pages": {
+      "type": "string",
+      "description": "e.g. 1-3,7. Up to 50 pages per request. Default: all pages of a PDF of up to 50."
+     },
+     "table": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 1000,
+      "description": "Only this table, counted over the pages read (1 is the first). Default: all tables."
+     },
+     "delimiter": {
+      "type": "string",
+      "enum": [
+       "comma",
+       "semicolon",
+       "tab"
+      ],
+      "default": "comma"
+     },
+     "escapeFormulas": {
+      "type": "boolean",
+      "default": false,
+      "description": "true puts an apostrophe before a cell that starts with = + - or @, so a spreadsheet shows it as text instead of running it."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_to_xlsx",
+   "description": "Turn the tables of a PDF into an Excel workbook (.xlsx): one sheet per table, or one per page. Cells are text, never formulas. A PDF with no ruled table comes back as its text lines split into cells at wide gaps, one sheet per page, and the X-Table-Source header says text-lines. Up to 50 pages per request. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "pages": {
+      "type": "string",
+      "description": "e.g. 1-3,7. Up to 50 pages per request. Default: all pages of a PDF of up to 50."
+     },
+     "sheets": {
+      "type": "string",
+      "enum": [
+       "table",
+       "page"
+      ],
+      "default": "table",
+      "description": "table: one sheet per table. page: one sheet per page, its tables one under another with a blank row between."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_to_html",
+   "description": "Convert a PDF to one HTML file that keeps each line of text where it stands on the page. The HTML is cleaned: no scripts, no event handlers, nothing loaded from elsewhere. images=true adds the page images and returns a ZIP of the HTML and its PNG files. Up to 100 pages per request. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "pages": {
+      "type": "string",
+      "description": "e.g. 1-3,7. Up to 100 pages per request. Default: all pages of a PDF of up to 100."
+     },
+     "images": {
+      "type": "boolean",
+      "default": false,
+      "description": "true adds a PNG background image per page (its pictures and graphics) and returns a ZIP."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_from_template",
+   "description": "Fill an HTML template (Handlebars syntax) with JSON data and print it to PDF with Chromium: invoices, certificates, receipts, reports. A value the template prints that is missing from the data is refused with its path and line; output is HTML-escaped; formatting helpers for numbers, currencies and dates are built in. Send the template, or the id of one saved with the save_template tool. Same page options as from-html. Runs as a job on the worker. Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "template": {
+      "type": "string",
+      "description": "The HTML template (Handlebars syntax), up to 5 MiB. Send this or templateId."
+     },
+     "templateId": {
+      "type": "string",
+      "pattern": "^tpl_[a-f0-9]{24}$",
+      "description": "A template saved with the save_template tool. Send this or template."
+     },
+     "missing": {
+      "type": "string",
+      "enum": [
+       "error",
+       "empty"
+      ],
+      "default": "error",
+      "description": "error refuses a printed value that is not in data (400 missing_value); empty prints nothing in its place."
+     },
+     "data": {
+      "type": "object",
+      "additionalProperties": true,
+      "description": "The values for the template, up to 1 MiB of JSON."
+     },
+     "pageSize": {
+      "type": "string",
+      "enum": [
+       "a4",
+       "letter",
+       "legal",
+       "a3",
+       "a5"
+      ],
+      "default": "a4"
+     },
+     "orientation": {
+      "type": "string",
+      "enum": [
+       "portrait",
+       "landscape"
+      ],
+      "default": "portrait"
+     },
+     "margin": {
+      "type": "string",
+      "default": "10mm",
+      "description": "One to four sizes as in CSS (top, right, bottom, left), each with a unit: mm, cm, in, pt or px. For example 10mm or \"0.5in 1in\". At most 4 inches each."
+     },
+     "printBackground": {
+      "type": "boolean",
+      "default": true,
+      "description": "Print background colours and images."
+     },
+     "scale": {
+      "type": "number",
+      "minimum": 0.1,
+      "maximum": 2,
+      "default": 1
+     },
+     "header": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "HTML printed at the top of every page, filled in with data like the template. Elements with the class pageNumber, totalPages, date, title or url are filled in. Leave room for it with a top margin."
+     },
+     "footer": {
+      "type": "string",
+      "maxLength": 2000,
+      "description": "HTML printed at the bottom of every page, filled in with data, with the same classes as header."
+     },
+     "mediaType": {
+      "type": "string",
+      "enum": [
+       "print",
+       "screen"
+      ],
+      "default": "print",
+      "description": "Which CSS media rules apply."
+     },
+     "waitFor": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 10000,
+      "default": 0,
+      "description": "Extra milliseconds to wait after the page has loaded, for content that scripts add late."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_parse_document",
+   "description": "Read fields and tables out of a PDF with a parser template: values found by regular expression, next to a label or inside a page region, typed as text, number, currency or date, and tables between start and end lines with fixed or detected columns. No AI: the same template gives the same answer. Built-in templates: invoice, receipt (they also return standard line items and a to-the-cent totals check). Format: https://pdfcog.com/docs/parser-templates/. Up to 100 pages. The built-in invoice and receipt templates read a scan of up to 10 pages by OCR (the answer says ocr: true; a line item corrected from its own arithmetic is marked repaired and passed is then never true; on a scan passed also needs every row's quantity \u00d7 price to give its amount); a saved template needs ocr first for a scan. Runs as a job on the worker. Details: https://pdfcog.com/api-reference/",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address of the PDF. Send file or url, not both."
+     },
+     "template": {
+      "type": "object",
+      "description": "A parser template for parse-document. Format, with examples: https://pdfcog.com/docs/parser-templates/",
+      "properties": {
+       "name": {
+        "type": "string"
+       },
+       "version": {
+        "type": "integer",
+        "enum": [
+         1
+        ]
+       },
+       "dateOrder": {
+        "type": "string",
+        "enum": [
+         "MDY",
+         "DMY",
+         "YMD",
+         "auto"
+        ],
+        "description": "How to read an ambiguous date such as 03/04/2026. auto reads day first for dotted dates (03.04.2026), otherwise month first; the built-in invoice and receipt templates use auto and also read day first when the page names one currency other than USD. Default MDY."
+       },
+       "decimal": {
+        "type": "string",
+        "enum": [
+         "auto",
+         ".",
+         ","
+        ]
+       },
+       "fields": {
+        "type": "array",
+        "maxItems": 100,
+        "items": {
+         "type": "object",
+         "required": [
+          "name"
+         ],
+         "description": "name, and regex, label or region; optional group, direction, anchor, page, type (string, number, currency, date), all, required, caseSensitive.",
+         "additionalProperties": true
+        }
+       },
+       "tables": {
+        "type": "array",
+        "maxItems": 20,
+        "items": {
+         "type": "object",
+         "required": [
+          "name"
+         ],
+         "description": "name; start and end (text or {regex}) or region; optional page, multipage, columns ([{name, x, type}]), header, rowKey, skip.",
+         "additionalProperties": true
+        }
+       }
+      }
+     },
+     "templateId": {
+      "type": "string",
+      "description": "invoice, receipt, or a saved template's ptpl_ id. Send template or templateId."
+     },
+     "pages": {
+      "type": "string",
+      "description": "e.g. 1-3. Default: the first 100 pages."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_classify_document",
+   "description": "Tell what kind of document a PDF is by rules, not AI: each class lists words that must all appear, words that count when they do, words that rule it out and regular expressions, with a minimum score. Returns every class ranked with its score and the rules that matched. Without classes, a built-in set: invoice, receipt, bank_statement, purchase_order, contract, resume. Reads the first 5 pages by default; a scan needs ocr first. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data. Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address of the PDF. Send file or url, not both."
+     },
+     "classes": {
+      "type": "array",
+      "maxItems": 50,
+      "description": "Up to 50 classes. Default: the built-in set.",
+      "items": {
+       "type": "object",
+       "required": [
+        "name"
+       ],
+       "properties": {
+        "name": {
+         "type": "string"
+        },
+        "all": {
+         "type": "array",
+         "items": {},
+         "description": "Terms (text, or {text, weight}) that must all appear."
+        },
+        "any": {
+         "type": "array",
+         "items": {},
+         "description": "Terms (text, or {text, weight}); each found adds its weight."
+        },
+        "none": {
+         "type": "array",
+         "items": {},
+         "description": "Terms that rule the class out."
+        },
+        "regex": {
+         "type": "array",
+         "items": {},
+         "description": "Python re patterns (text, or {pattern, weight})."
+        },
+        "minScore": {
+         "type": "number"
+        },
+        "caseSensitive": {
+         "type": "boolean"
+        }
+       }
+      }
+     },
+     "includeBuiltIn": {
+      "type": "boolean",
+      "description": "true adds the built-in classes to yours."
+     },
+     "pages": {
+      "type": "string",
+      "description": "e.g. 1-3. Default: the first 5 pages; at most 50."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_add",
+   "description": "Add text, images, links and rectangles to the pages of a PDF, at positions in points from the top-left corner of the page as it is shown. Text stays text: one of the 14 standard fonts, or Noto Sans or Noto Serif for Greek, Cyrillic and other scripts. Up to 100 items and 5000 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the PDF from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "items": {
+      "type": "array",
+      "minItems": 1,
+      "maxItems": 100,
+      "description": "What to add. Each item has a type, x and y; the other fields depend on the type.",
+      "items": {
+       "type": "object",
+       "required": [
+        "type",
+        "x",
+        "y"
+       ],
+       "properties": {
+        "type": {
+         "type": "string",
+         "enum": [
+          "text",
+          "image",
+          "link",
+          "rect"
+         ]
+        },
+        "x": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 14400,
+         "description": "Points from the left edge of the page as shown to the item's left edge."
+        },
+        "y": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 14400,
+         "description": "Points from the top edge of the page as shown to the item's top edge."
+        },
+        "pages": {
+         "type": "string",
+         "description": "Pages this item goes on, e.g. 1-3,5. Default: every page."
+        },
+        "text": {
+         "type": "string",
+         "description": "text: 1 to 2000 characters, up to 50 lines (line breaks allowed)."
+        },
+        "size": {
+         "type": "number",
+         "minimum": 1,
+         "maximum": 300,
+         "default": 12,
+         "description": "text: font size in points (fontSize is accepted too)."
+        },
+        "font": {
+         "type": "string",
+         "enum": [
+          "Helvetica",
+          "Helvetica-Bold",
+          "Helvetica-Oblique",
+          "Helvetica-BoldOblique",
+          "Times-Roman",
+          "Times-Bold",
+          "Times-Italic",
+          "Times-BoldItalic",
+          "Courier",
+          "Courier-Bold",
+          "Courier-Oblique",
+          "Courier-BoldOblique",
+          "Symbol",
+          "ZapfDingbats",
+          "NotoSans",
+          "NotoSans-Bold",
+          "NotoSerif",
+          "NotoSerif-Bold"
+         ],
+         "description": "text: default Helvetica for Latin text, NotoSans for other text."
+        },
+        "color": {
+         "type": "string",
+         "description": "text: the text colour (default #000000). rect: the outline colour (default #000000 when fill is not set; none when it is)."
+        },
+        "fill": {
+         "type": "string",
+         "description": "rect: the fill colour, #rrggbb. Default: no fill."
+        },
+        "lineWidth": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 50,
+         "default": 1,
+         "description": "rect: the outline width in points."
+        },
+        "url": {
+         "type": "string",
+         "description": "image: a public http or https address of a PNG or JPEG. link: the target, https:// or mailto: only."
+        },
+        "base64": {
+         "type": "string",
+         "description": "image: the PNG or JPEG itself, base64 encoded (instead of url)."
+        },
+        "width": {
+         "type": "number",
+         "minimum": 0.01,
+         "maximum": 14400,
+         "description": "Points. Required for link and rect. image: default from height and the image's aspect ratio, or its pixel size in points."
+        },
+        "height": {
+         "type": "number",
+         "minimum": 0.01,
+         "maximum": 14400
+        },
+        "opacity": {
+         "type": "number",
+         "minimum": 0,
+         "maximum": 1,
+         "default": 1,
+         "description": "text, image and rect."
+        },
+        "rotation": {
+         "type": "number",
+         "minimum": -360,
+         "maximum": 360,
+         "default": 0,
+         "description": "text, image and rect: degrees anticlockwise around the item's top-left corner."
+        }
+       }
+      }
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "items"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_extract_attachments",
+   "description": "Get the files embedded in a PDF (document attachments and file attachment annotations) as a ZIP, or with listOnly=true a JSON list of each file's name, size and MIME type. Up to 100 files and 50 MiB unpacked. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the PDF from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "listOnly": {
+      "type": "boolean",
+      "default": false,
+      "description": "true answers with the JSON list of the files instead of the ZIP."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_add_attachments",
+   "description": "Embed files of any type in a PDF as document attachments, which readers list in their attachments panel. Send the PDF first and then 1 to 10 files, or their links in the same order. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "files": {
+      "type": "array",
+      "description": "The PDF first, then 1 to 10 files to attach. Each file's name is the name it gets in the PDF.",
+      "items": {
+       "type": "object",
+       "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+       "required": [
+        "base64"
+       ],
+       "properties": {
+        "base64": {
+         "type": "string",
+         "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+        },
+        "name": {
+         "type": "string",
+         "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+        }
+       }
+      },
+      "minItems": 2,
+      "maxItems": 11
+     },
+     "urls": {
+      "type": "array",
+      "description": "Instead of files: public http or https addresses, the PDF first (ports 80 and 443, up to 5 redirects). The downloads together count against the upload size limit. Send files or urls, not both.",
+      "items": {
+       "type": "string",
+       "format": "uri"
+      }
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_flatten",
+   "description": "Flatten a PDF. mode forms (default) draws the form fields into the pages and removes the form; annotations also bakes comments, stamps, highlights and drawings into the pages; image renders every page as a picture (150 dpi by default) with no text layer, so nothing can be selected, searched or edited (up to 100 pages). Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the PDF from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "mode": {
+      "type": "string",
+      "enum": [
+       "forms",
+       "annotations",
+       "image"
+      ],
+      "default": "forms",
+      "description": "forms: bake the form fields; annotations: the form and every annotation; image: every page becomes a picture with no text layer."
+     },
+     "dpi": {
+      "type": "integer",
+      "minimum": 72,
+      "maximum": 300,
+      "default": 150,
+      "description": "mode image only: the resolution of the page pictures."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_delete_text",
+   "description": "Remove every match of a text, a list of texts or a regular expression from a PDF's pages. The characters are taken out of the page content, not covered, so search, copy and text extraction no longer find them; the rest of each line stays in place. Optionally draws a filled box where each match was. X-Matches-Found, X-Matches-Removed and X-Matches-Remaining give the counts. Text outside the page content (form field values /V and /DV, annotation and widget appearances /AP) is not edited: a match there is counted as found, not removed and remaining, so the counts do not claim it is gone. Annotation notes (/Contents) and author names (/T) are not changed. A single job stops expanding after 200000 glyph matches or 5000 form copies and counts the rest as not removed. Up to 300 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Details: https://pdfcog.com/api-reference/",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "text": {
+      "type": "string",
+      "description": "What to find: one text of 1 to 500 characters, or a JSON array of up to 20. Without regex, spaces match any spacing or a line break."
+     },
+     "regex": {
+      "type": "boolean",
+      "description": "true reads text as Python re regular expressions; one that runs over 10 seconds is stopped (invalid_regex). Default false."
+     },
+     "caseSensitive": {
+      "type": "boolean",
+      "description": "Default false."
+     },
+     "pages": {
+      "type": "string",
+      "description": "e.g. 1-3,7. Default all (up to 300 pages)."
+     },
+     "fill": {
+      "type": "string",
+      "description": "Optional #rrggbb: a box of this colour is drawn where each match was."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "text"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_replace_text",
+   "description": "Replace every match of a text, a list of texts or a regular expression with new text. The old characters are removed from the page content and the new text is drawn in their place, at their size (smaller if it would be wider) in a standard font. X-Matches-Found, X-Matches-Removed and X-Matches-Remaining give the counts. Text outside the page content (form field values /V and /DV, annotation and widget appearances /AP) is not edited: a match there is counted as found, not removed and remaining, so the counts do not claim it is gone. Annotation notes (/Contents) and author names (/T) are not changed. A single job stops expanding after 200000 glyph matches or 5000 form copies and counts the rest as not removed. Up to 300 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Details: https://pdfcog.com/api-reference/",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "text": {
+      "type": "string",
+      "description": "What to find: one text of 1 to 500 characters, or a JSON array of up to 20. Without regex, spaces match any spacing or a line break."
+     },
+     "regex": {
+      "type": "boolean",
+      "description": "true reads text as Python re regular expressions; one that runs over 10 seconds is stopped (invalid_regex). Default false."
+     },
+     "caseSensitive": {
+      "type": "boolean",
+      "description": "Default false."
+     },
+     "pages": {
+      "type": "string",
+      "description": "e.g. 1-3,7. Default all (up to 300 pages)."
+     },
+     "replacement": {
+      "type": "string",
+      "description": "The new text (1 to 500 characters), or a JSON array with one per text. With regex, \\1 and \\g<name> insert groups."
+     },
+     "font": {
+      "type": "string",
+      "enum": [
+       "Helvetica",
+       "Helvetica-Bold",
+       "Helvetica-Oblique",
+       "Helvetica-BoldOblique",
+       "Times-Roman",
+       "Times-Bold",
+       "Times-Italic",
+       "Times-BoldItalic",
+       "Courier",
+       "Courier-Bold",
+       "Courier-Oblique",
+       "Courier-BoldOblique",
+       "Symbol",
+       "ZapfDingbats",
+       "NotoSans",
+       "NotoSans-Bold",
+       "NotoSerif",
+       "NotoSerif-Bold"
+      ],
+      "description": "Default Helvetica, or NotoSans for text outside Latin-1."
+     },
+     "color": {
+      "type": "string",
+      "description": "Optional #rrggbb. Default the colour of the old text."
+     },
+     "fill": {
+      "type": "string",
+      "description": "Optional #rrggbb: a box of this colour is drawn where each match was."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "text",
+     "replacement"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_replace_text_with_image",
+   "description": "Replace every match of a text or a regular expression with an image (PNG or JPEG), fitted inside the box of the text with its proportions kept. The text itself is removed from the page content. X-Matches-Found, X-Matches-Removed and X-Matches-Remaining give the counts. Text outside the page content (form field values /V and /DV, annotation and widget appearances /AP) is not edited: a match there is counted as found, not removed and remaining, so the counts do not claim it is gone. Annotation notes (/Contents) and author names (/T) are not changed. A single job stops expanding after 200000 glyph matches or 5000 form copies and counts the rest as not removed. Up to 300 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Details: https://pdfcog.com/api-reference/",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "text": {
+      "type": "string",
+      "description": "What to find: one text of 1 to 500 characters, or a JSON array of up to 20. Without regex, spaces match any spacing or a line break."
+     },
+     "regex": {
+      "type": "boolean",
+      "description": "true reads text as Python re regular expressions; one that runs over 10 seconds is stopped (invalid_regex). Default false."
+     },
+     "caseSensitive": {
+      "type": "boolean",
+      "description": "Default false."
+     },
+     "pages": {
+      "type": "string",
+      "description": "e.g. 1-3,7. Default all (up to 300 pages)."
+     },
+     "image": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "imageUrl": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of image: a link to the PNG or JPEG."
+     },
+     "fill": {
+      "type": "string",
+      "description": "Optional #rrggbb: a box of this colour is drawn where each match was."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false,
+    "required": [
+     "text"
+    ]
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_merge_any",
+   "description": "Merge PDFs, images (JPEG, PNG, WebP, TIFF), Office and text files (docx, xlsx, pptx, odt, rtf, csv and more) and ZIPs of those into one PDF, in the order sent. Up to 20 files, 50 documents with ZIP contents, 500 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "files": {
+      "type": "array",
+      "description": "One entry per file, in the order they should appear, for example [{\"base64\": \"...\", \"name\": \"cover.docx\"}, {\"base64\": \"...\", \"name\": \"photos.zip\"}]. The name must carry the extension.",
+      "items": {
+       "type": "object",
+       "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+       "required": [
+        "base64"
+       ],
+       "properties": {
+        "base64": {
+         "type": "string",
+         "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+        },
+        "name": {
+         "type": "string",
+         "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+        }
+       }
+      },
+      "minItems": 1,
+      "maxItems": 20
+     },
+     "urls": {
+      "type": "array",
+      "description": "Instead of files: public http or https addresses, in order (ports 80 and 443, up to 5 redirects). The downloads together count against the upload size limit. Send files or urls, not both.",
+      "items": {
+       "type": "string",
+       "format": "uri"
+      }
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_from_email",
+   "description": "Convert an email (.eml or Outlook .msg) to PDF: From, To, Cc, Date and Subject, the HTML or text body, and the attachment names. Remote images stay blocked unless loadImages=true; attachments=merge appends PDF and image attachments. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "loadImages": {
+      "type": "boolean",
+      "default": false,
+      "description": "true loads the remote images of the HTML body through the egress guard (public addresses only)."
+     },
+     "attachments": {
+      "type": "string",
+      "enum": [
+       "list",
+       "merge"
+      ],
+      "default": "list",
+      "description": "list names the attachments under the body; merge also appends the PDF and image attachments (up to 20) after the message."
+     },
+     "pageSize": {
+      "type": "string",
+      "enum": [
+       "a4",
+       "letter",
+       "legal",
+       "a3",
+       "a5"
+      ],
+      "default": "a4"
+     },
+     "orientation": {
+      "type": "string",
+      "enum": [
+       "portrait",
+       "landscape"
+      ]
+     },
+     "margin": {
+      "type": "string",
+      "description": "One to four sizes as in CSS, each with a unit (mm, cm, in, pt, px), for example 10mm."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_auto_rotate",
+   "description": "Turn every page upright: by the direction of its text, or for scanned pages by Tesseract's orientation detection. Only the page rotation changes. Up to 20 pages per request; the X-Rotated-Pages header and the job's rotatedPages list the pages turned. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "pages": {
+      "type": "string",
+      "description": "Optional pages to check, e.g. 1-20. Default all; at most 20 per request."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_decode_email",
+   "description": "Read an email (.eml or Outlook .msg) as JSON: From, To, Cc, Bcc, Subject, Date, Message-ID, selected headers, the text and HTML bodies as sent, and each attachment's name, type and size. Nothing in the message runs. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data. Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_extract_email_attachments",
+   "description": "Get the attachments of an email (.eml or Outlook .msg) as a ZIP, names made safe and unique; an attached message comes as .eml. skipInline=true leaves out images shown in the body. Up to 50 files and 64 MiB. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "skipInline": {
+      "type": "boolean",
+      "default": false,
+      "description": "true leaves out images shown in the body (by Content-ID)."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_convert_spreadsheet",
+   "description": "Convert a spreadsheet (xlsx, xls, ods or csv) to CSV, TXT (tab separated), JSON, XML or HTML. Cells hold values: formulas give their computed result. csv and txt write one sheet; json, xml and html every visible sheet (hidden sheets only with includeHidden=true) unless \"sheet\" names one. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "format": {
+      "type": "string",
+      "enum": [
+       "csv",
+       "txt",
+       "json",
+       "xml",
+       "html"
+      ],
+      "default": "csv"
+     },
+     "sheet": {
+      "type": "string",
+      "description": "A sheet name, or its number from 1."
+     },
+     "delimiter": {
+      "type": "string",
+      "enum": [
+       "comma",
+       "semicolon",
+       "tab"
+      ],
+      "default": "comma",
+      "description": "format csv only."
+     },
+     "escapeFormulas": {
+      "type": "boolean",
+      "default": false,
+      "description": "csv and txt: put ' before a text cell that starts with = + - or @, but not before a number such as -5."
+     },
+     "includeHidden": {
+      "type": "boolean",
+      "default": false,
+      "description": "true also writes hidden sheets. By default only visible sheets are written, unless sheet names a hidden one."
+     },
+     "expiresIn": {
+      "type": "integer",
+      "minimum": 60,
+      "maximum": 3600,
+      "default": 3600,
+      "description": "Seconds the download link lives (60 to 3600, default 3600)."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_to_xml",
+   "description": "Read a PDF as XML: the to-json data with each page's size, text lines with position and font size, and tables as rows of cells. Positions are in points from the top left. metadata=true adds the document properties. Up to 50 pages per request. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data. Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "pages": {
+      "type": "string",
+      "description": "e.g. 1-3,7. Up to 50 pages per request. Default: the first 50 pages."
+     },
+     "metadata": {
+      "type": "boolean",
+      "default": false,
+      "description": "true adds metadata: title, author, subject, keywords, creator, producer, created and modified (ISO 8601), pdfVersion and hasForm."
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_hash",
+   "description": "Hash any file: SHA-256 by default, or SHA-1, MD5 or SHA-512, as hex, with its size. Answers at once with JSON. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "file": {
+      "type": "object",
+      "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+      "required": [
+       "base64"
+      ],
+      "properties": {
+       "base64": {
+        "type": "string",
+        "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+       },
+       "name": {
+        "type": "string",
+        "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+       }
+      }
+     },
+     "url": {
+      "type": "string",
+      "format": "uri",
+      "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+     },
+     "algorithm": {
+      "type": "string",
+      "enum": [
+       "sha256",
+       "sha1",
+       "md5",
+       "sha512"
+      ],
+      "default": "sha256"
+     }
+    },
+    "additionalProperties": false
+   }
+  }
+ },
+ {
+  "type": "function",
+  "function": {
+   "name": "pdf_job_status",
+   "description": "Check a PDFCog job that a tool started but did not finish within its wait. Returns its status, and once it is ready its download link or data. Checking is free.",
+   "parameters": {
+    "type": "object",
+    "properties": {
+     "jobId": {
+      "type": "string",
+      "description": "The jobId a tool returned."
+     }
+    },
+    "required": [
+     "jobId"
+    ],
+    "additionalProperties": false
+   }
+  }
+ }
+]
