@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Security problem
+    url: https://github.com/PDFCog/agent-toolkit/security/advisories/new
+    about: Please report vulnerabilities privately, not in a public issue.
+  - name: Account, billing or a wrong result for a private file
+    url: https://pdfcog.com/docs/
+    about: Email contact@pdfcog.com so the file does not have to be posted in public.
