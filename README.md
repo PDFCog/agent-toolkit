@@ -48,11 +48,17 @@ flowchart LR
 curl https://pdfcog.com/api/v1/read -F file=@document.pdf
 ```
 
-```json
-{ "text": "Nordlicht Design GmbH\n\nINVOICE\n\nHafenstrasse 12, 20457 Hamburg, Germany\n\n...", "pageCount": 1, "pages": 1, "textFound": true }
+```jsonc
+// shortened
+{
+  "text": "Nordlicht Design GmbH\n\nINVOICE\n\nHafenstrasse 12, 20457 Hamburg, Germany\n\n...",
+  "pageCount": 1,
+  "pages": 1,
+  "textFound": true
+}
 ```
 
-Free for 3 requests a minute, up to 5 pages and 10 MiB, without OCR.
+Free for 3 requests a minute and 20 a day, up to 5 pages and 10 MiB, without OCR.
 
 ### 2. Connect your agent
 
