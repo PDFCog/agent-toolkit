@@ -68,7 +68,7 @@ Free for 3 requests a minute and 20 a day, up to 5 pages and 10 MiB, without OCR
 | **Claude** (web, desktop, mobile) | Settings → Connectors → Add custom connector → `https://api.pdfcog.com/mcp` |
 | **Cursor** | Merge [`mcp/cursor.json`](mcp/cursor.json) into `~/.cursor/mcp.json` |
 | **VS Code** | Put [`mcp/vscode.json`](mcp/vscode.json) in `.vscode/mcp.json` |
-| **Any agent with skills** | `npx skills add pdfcog/agent-toolkit` |
+| **Any agent with skills** | `npx skills add pdfcog/agent-toolkit` (Node 20.12 or later) |
 
 Sign in with your PDFCog account in the browser, or use an API key. A free key takes a minute:
 [pdfcog.com/signup](https://pdfcog.com/signup/). More clients and details: [`mcp/`](mcp).

@@ -3,7 +3,6 @@
 
     PDFCOG_API_KEY=... python3 scripts/cli_smoke.py                 # against https://api.pdfcog.com
     PDFCOG_API_KEY=... PDFCOG_BASE_URL=http://127.0.0.1:9500 python3 scripts/cli_smoke.py --local
-    node ../../server/scripts/cli-smoke-local.mjs                   # starts a local stack, then runs this
 
 Runs the command as a subprocess, the way a person or an agent would. It never prints the key and
 checks that no output holds it. --local leaves out operations that need the worker's PDF engines

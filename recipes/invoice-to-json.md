@@ -25,8 +25,8 @@ Runnable: [`examples/invoice_to_json.py`](../examples/invoice_to_json.py).
 - `null`: the document could not vouch for its items (no total found, a column that could not be read,
   several different totals). Send it to a person. `null` is never a guess.
 
-`true` is not a guarantee. On our test sets about 1 in 870, local-engine runs clean invoices passed with a wrong value; see the
-[benchmark](https://github.com/PDFCog/invoice-benchmark). Spot-check a sample.
+`true` is not a guarantee. On our fuzz test sets, 3 of the 2,602 clean invoices that passed (about 1 in 870)
+had a wrong value; see the [benchmark](https://github.com/PDFCog/invoice-benchmark). Spot-check a sample.
 
 ## Scans
 
