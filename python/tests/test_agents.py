@@ -5,7 +5,7 @@ import pytest
 
 from conftest import INVOICE, KEY
 from pdfcog import OPERATIONS, PDFCog
-from pdfcog._tools import DEFAULT_TOOLS, MAX_DESCRIPTION, short_description
+from pdfcog._tools import DEFAULT_TOOLS, MAX_DESCRIPTION, WORKFLOW_TOOLS, short_description
 
 langchain_core = pytest.importorskip("langchain_core")
 llama = pytest.importorskip("llama_index.core")
@@ -29,7 +29,7 @@ def test_default_and_full_tool_sets():
     names = [t.name for t in PDFCogToolkit(c).get_tools()]
     assert set(names) == set(DEFAULT_TOOLS) | {"pdf_job_status"}
     every = PDFCogToolkit(c, include=None).get_tools()
-    assert len(every) == len(OPERATIONS) + 1
+    assert len(every) == len(OPERATIONS) + 1 + len(WORKFLOW_TOOLS)
     assert [t.name for t in pdfcog_tools(c, include=["parse-document"])] == ["pdf_parse_document", "pdf_job_status"]
     assert [t.name for t in pdfcog_tools(c, include=["pdf_info"])] == ["pdf_info"]  # sync only: no job tool
     with pytest.raises(KeyError):
@@ -38,6 +38,8 @@ def test_default_and_full_tool_sets():
 
 def test_langchain_schema_is_the_api_schema():
     tools = by_name(PDFCogToolkit(PDFCog(KEY), include=None).get_tools())
+    for w in WORKFLOW_TOOLS:
+        assert convert_to_openai_tool(tools[w])["function"]["name"] == w
     for op in OPERATIONS:
         fn = convert_to_openai_tool(tools[op["name"]])["function"]
         assert fn["name"] == op["name"] and fn["description"] == short_description(op["description"])

@@ -1,7 +1,95 @@
 [
  {
+  "name": "pdfcog_get_started",
+  "description": "Start here: checks the connection, plan, requests left and saved templates, and says what to do next. Free.",
+  "input_schema": {
+   "type": "object",
+   "properties": {},
+   "additionalProperties": false
+  }
+ },
+ {
+  "name": "pdfcog_plan_workflow",
+  "description": "Turn a goal in plain words (for example: read supplier invoices into a spreadsheet) into ordered PDFCog steps, a request count, what to set up outside PDFCog and what to ask the user first. Free.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "goal": {
+     "type": "string",
+     "description": "What the user wants done."
+    },
+    "fileCount": {
+     "type": "integer",
+     "minimum": 1
+    }
+   },
+   "additionalProperties": false,
+   "required": [
+    "goal"
+   ]
+  }
+ },
+ {
+  "name": "pdfcog_run_pipeline",
+  "description": "Run up to 6 operations in a row on one file (each result link feeds the next). Only the last step may return data. Each step uses one request. dryRun defaults to true: it checks and counts only; set dryRun false only after the user agrees.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "input": {
+     "type": "object",
+     "description": "First file: {url} or {file: {base64, name}}."
+    },
+    "steps": {
+     "type": "array",
+     "maxItems": 6,
+     "items": {
+      "type": "object",
+      "properties": {
+       "operation": {
+        "type": "string"
+       },
+       "args": {
+        "type": "object"
+       }
+      },
+      "required": [
+       "operation"
+      ]
+     }
+    },
+    "dryRun": {
+     "type": "boolean",
+     "default": true
+    }
+   },
+   "additionalProperties": false,
+   "required": [
+    "steps"
+   ]
+  }
+ },
+ {
+  "name": "pdfcog_explain_error",
+  "description": "Explain a PDFCog error code or message: cause, fix and the next tool to try. Free.",
+  "input_schema": {
+   "type": "object",
+   "properties": {
+    "code": {
+     "type": "string"
+    },
+    "status": {
+     "type": "integer"
+    },
+    "message": {
+     "type": "string"
+    }
+   },
+   "additionalProperties": false
+  }
+ },
+ {
   "name": "pdf_merge",
-  "description": "Join two to 20 PDFs into one, in the order the file parts are sent. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+  "description": "Join two to 20 PDFs into one, in the order the file parts are sent. Returns a download link (1 hour).",
   "input_schema": {
    "type": "object",
    "properties": {
@@ -49,7 +137,7 @@
  },
  {
   "name": "pdf_split",
-  "description": "Split a PDF into one file per page, or one per page range in `pages`. Returns a ZIP. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+  "description": "Split a PDF into one file per page, or one per page range in `pages`. Returns a ZIP. Returns a download link (1 hour).",
   "input_schema": {
    "type": "object",
    "properties": {
@@ -92,7 +180,7 @@
  },
  {
   "name": "pdf_to_text",
-  "description": "Extract the text of a PDF (pdftotext). Plain text with a form feed between pages, or JSON per page. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data.",
+  "description": "Extract the text of a PDF (pdftotext). Plain text with a form feed between pages, or JSON per page. Returns data.",
   "input_schema": {
    "type": "object",
    "properties": {
@@ -136,7 +224,7 @@
  },
  {
   "name": "pdf_info",
-  "description": "Return page count, page sizes, encryption status and document properties as JSON. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data.",
+  "description": "Return page count, page sizes, encryption status and document properties as JSON. Returns data.",
   "input_schema": {
    "type": "object",
    "properties": {
@@ -168,7 +256,7 @@
  },
  {
   "name": "pdf_from_html",
-  "description": "Print an HTML document to PDF with Chromium: your CSS and JavaScript run, with paper size, margins, header and footer. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+  "description": "Print an HTML document to PDF with Chromium: your CSS and JavaScript run, with paper size, margins, header and footer. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
   "input_schema": {
    "type": "object",
    "properties": {
@@ -267,7 +355,7 @@
  },
  {
   "name": "pdf_from_url",
-  "description": "Print a public web page to PDF with Chromium, with paper size, margins, header and footer. Private and internal addresses are refused. Runs as a job on the worker. Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+  "description": "Print a public web page to PDF with Chromium, with paper size, margins, header and footer. Private and internal addresses are refused. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
   "input_schema": {
    "type": "object",
    "properties": {
@@ -353,7 +441,7 @@
  },
  {
   "name": "pdf_ocr",
-  "description": "Make a scanned PDF searchable (Tesseract), up to 20 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+  "description": "Make a scanned PDF searchable (Tesseract), up to 20 pages. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
   "input_schema": {
    "type": "object",
    "properties": {
@@ -396,7 +484,7 @@
  },
  {
   "name": "pdf_compress",
-  "description": "Make a PDF smaller. Images are scaled to the resolution the page needs and photos and scans are stored as JPEG; text, fonts, vector drawings, links and form fields stay as they are. The result is never larger than the upload. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+  "description": "Make a PDF smaller. Images are scaled to the resolution the page needs and photos and scans are stored as JPEG; text, fonts, vector drawings, links and form fields stay as they are. The result is never larger than the upload. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
   "input_schema": {
    "type": "object",
    "properties": {
@@ -460,7 +548,7 @@
  },
  {
   "name": "pdf_form_fields",
-  "description": "List the fillable fields of a PDF form as JSON: fully qualified name, type, current value, the options a radio group, choice field or checkbox takes, required, read-only, multi-line, maximum length and page. A PDF without a form gives an empty list. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data.",
+  "description": "List the fillable fields of a PDF form as JSON: fully qualified name, type, current value, the options a radio group, choice field or checkbox takes, required, read-only, multi-line, maximum length and page. A PDF without a form gives an empty list. Returns data.",
   "input_schema": {
    "type": "object",
    "properties": {
@@ -492,7 +580,7 @@
  },
  {
   "name": "pdf_fill_form",
-  "description": "Fill the fields of a PDF form. Every value is drawn into the field, so it shows in every viewer and in print; checkboxes and radio groups take their real on values; unknown field names are reported with the closest real ones. flatten=true turns the values into page content and removes the form. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+  "description": "Fill the fields of a PDF form. Every value is drawn into the field, so it shows in every viewer and in print; checkboxes and radio groups take their real on values; unknown field names are reported with the closest real ones. flatten=true turns the values into page content and removes the form. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
   "input_schema": {
    "type": "object",
    "properties": {
@@ -546,7 +634,7 @@
  },
  {
   "name": "pdf_find_text",
-  "description": "Search a PDF's text for a word, a phrase or a regular expression. Returns JSON with each match's page, text, box in PDF points (from the top left of the page) and the line it is on; up to 10,000 matches over up to 300 pages. A scanned PDF has no text to search: run ocr first. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data. Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+  "description": "Search a PDF's text for a word, a phrase or a regular expression. Returns JSON with each match's page, text, box in PDF points (from the top left of the page) and the line it is on; up to 10,000 matches over up to 300 pages. A scanned PDF has no text to search: run ocr first. Runs as a job on the worker. Returns data. If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
   "input_schema": {
    "type": "object",
    "properties": {
@@ -597,7 +685,7 @@
  },
  {
   "name": "pdf_find_tables",
-  "description": "Find the tables in a PDF and return each one's page, box in PDF points and its rows of cell text as JSON, over up to 100 pages. Works on PDFs with a text layer whose tables have ruling lines, or with strategy=text whose columns are clearly aligned; a scanned PDF needs ocr first. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data. Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+  "description": "Find the tables in a PDF and return each one's page, box in PDF points and its rows of cell text as JSON, over up to 100 pages. Works on PDFs with a text layer whose tables have ruling lines, or with strategy=text whose columns are clearly aligned; a scanned PDF needs ocr first. Runs as a job on the worker. Returns data. If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
   "input_schema": {
    "type": "object",
    "properties": {
@@ -639,7 +727,7 @@
  },
  {
   "name": "pdf_to_csv",
-  "description": "Turn the tables of a PDF into CSV: all tables of the pages read, one after another with a blank line between, or the one you name. A PDF with no ruled table comes back as its text lines split into cells at wide gaps, and the X-Table-Source header says text-lines. Up to 50 pages per request. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+  "description": "Turn the tables of a PDF into CSV: all tables of the pages read, one after another with a blank line between, or the one you name. A PDF with no ruled table comes back as its text lines split into cells at wide gaps, and the X-Table-Source header says text-lines. Up to 50 pages per request. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
   "input_schema": {
    "type": "object",
    "properties": {
@@ -702,7 +790,7 @@
  },
  {
   "name": "pdf_parse_document",
-  "description": "Read fields and tables out of a PDF with a parser template: values found by regular expression, next to a label or inside a page region, typed as text, number, currency or date, and tables between start and end lines with fixed or detected columns. No AI: the same template gives the same answer. Built-in templates: invoice, receipt (they also return standard line items and a to-the-cent totals check). Format: https://pdfcog.com/docs/parser-templates/. Up to 100 pages. The built-in invoice and receipt templates read a scan of up to 10 pages by OCR (the answer says ocr: true; a line item corrected from its own arithmetic is marked repaired and passed is then never true; on a scan passed also needs every row's quantity \u00d7 price to give its amount); a saved template needs ocr first for a scan. Runs as a job on the worker. Details: https://pdfcog.com/api-reference/",
+  "description": "Read fields and tables out of a PDF with a parser template: values found by regular expression, next to a label or inside a page region, typed as text, number, currency or date, and tables between start and end lines with fixed or detected columns. No AI: the same template gives the same answer. Built-in templates: invoice, receipt (they also return standard line items and a to-the-cent totals check). Format: https://pdfcog.com/docs/parser-templates/. Up to 100 pages. The built-in invoice and receipt templates read a scan of up to 10 pages by OCR (the answer says ocr: true; a line item corrected from its own arithmetic is marked repaired and passed is then never true; on a scan passed also needs every row's quantity \u00d7 price to give its amount); a saved template needs ocr first for a scan. Runs as a job on the worker. Returns data. If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
   "input_schema": {
    "type": "object",
    "properties": {
@@ -792,6 +880,10 @@
     "pages": {
      "type": "string",
      "description": "e.g. 1-3. Default: the first 100 pages."
+    },
+    "invoice": {
+     "type": "boolean",
+     "description": "true, with templateId invoice, adds an invoice object in the shape /api/v1/einvoice/* takes (only what was read) and invoiceMissing. Default false."
     }
    },
    "additionalProperties": false
@@ -799,7 +891,7 @@
  },
  {
   "name": "pdf_classify_document",
-  "description": "Tell what kind of document a PDF is by rules, not AI: each class lists words that must all appear, words that count when they do, words that rule it out and regular expressions, with a minimum score. Returns every class ranked with its score and the rules that matched. Without classes, a built-in set: invoice, receipt, bank_statement, purchase_order, contract, resume. Reads the first 5 pages by default; a scan needs ocr first. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data. Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+  "description": "Tell what kind of document a PDF is by rules, not AI: each class lists words that must all appear, words that count when they do, words that rule it out and regular expressions, with a minimum score. Returns every class ranked with its score and the rules that matched. Without classes, a built-in set: invoice, receipt, bank_statement, purchase_order, contract, resume. Reads the first 5 pages by default; a scan needs ocr first. Runs as a job on the worker. Returns data. If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
   "input_schema": {
    "type": "object",
    "properties": {

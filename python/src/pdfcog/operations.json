@@ -6,7 +6,7 @@
     "mode": "sync",
     "data": false,
     "title": "Protect PDF",
-    "description": "Encrypt a PDF with a password (AES-256). Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+    "description": "Encrypt a PDF with a password (AES-256). Returns a download link (1 hour).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -56,7 +56,7 @@
     "mode": "sync",
     "data": false,
     "title": "Unlock PDF",
-    "description": "Remove password encryption when you know the password. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+    "description": "Remove password encryption when you know the password. Returns a download link (1 hour).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -106,7 +106,7 @@
     "mode": "sync",
     "data": false,
     "title": "Repair PDF",
-    "description": "Rebuild a damaged PDF structure with qpdf. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+    "description": "Rebuild a damaged PDF structure with qpdf. Returns a download link (1 hour).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -150,7 +150,7 @@
     "mode": "sync",
     "data": false,
     "title": "Merge PDF",
-    "description": "Join two to 20 PDFs into one, in the order the file parts are sent. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+    "description": "Join two to 20 PDFs into one, in the order the file parts are sent. Returns a download link (1 hour).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -203,7 +203,7 @@
     "mode": "sync",
     "data": false,
     "title": "Split PDF",
-    "description": "Split a PDF into one file per page, or one per page range in `pages`. Returns a ZIP. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+    "description": "Split a PDF into one file per page, or one per page range in `pages`. Returns a ZIP. Returns a download link (1 hour).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -251,7 +251,7 @@
     "mode": "sync",
     "data": false,
     "title": "Extract pages from PDF",
-    "description": "Keep only the listed pages, in the order given (for example 1-3,7). Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+    "description": "Keep only the listed pages, in the order given (for example 1-3,7). Returns a download link (1 hour).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -302,7 +302,7 @@
     "mode": "sync",
     "data": false,
     "title": "Delete pages from a PDF",
-    "description": "Remove the listed pages (for example 2,5-6). At least one page must remain. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+    "description": "Remove the listed pages (for example 2,5-6). At least one page must remain. Returns a download link (1 hour).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -353,7 +353,7 @@
     "mode": "sync",
     "data": false,
     "title": "Rotate PDF pages",
-    "description": "Rotate pages clockwise by 90, 180 or 270 degrees; all pages unless `pages` is given. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+    "description": "Rotate pages clockwise by 90, 180 or 270 degrees; all pages unless `pages` is given. Returns a download link (1 hour).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -408,7 +408,7 @@
     "mode": "sync",
     "data": true,
     "title": "PDF to text",
-    "description": "Extract the text of a PDF (pdftotext). Plain text with a form feed between pages, or JSON per page. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data.",
+    "description": "Extract the text of a PDF (pdftotext). Plain text with a form feed between pages, or JSON per page. Returns data.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -457,7 +457,7 @@
     "mode": "sync",
     "data": false,
     "title": "PDF to image",
-    "description": "Render pages to PNG, JPG, WebP or TIFF (pdftoppm), up to 20 pages per request. One page returns the image; several return a ZIP, or for tiff one multi-page TIFF. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+    "description": "Render pages to PNG, JPG, WebP or TIFF (pdftoppm), up to 20 pages per request. One page returns the image; several return a ZIP, or for tiff one multi-page TIFF. Returns a download link (1 hour).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -519,7 +519,7 @@
     "mode": "sync",
     "data": true,
     "title": "PDF info",
-    "description": "Return page count, page sizes, encryption status and document properties as JSON. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data.",
+    "description": "Return page count, page sizes, encryption status and document properties as JSON. Returns data.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -556,7 +556,7 @@
     "mode": "sync",
     "data": false,
     "title": "Image to PDF",
-    "description": "Make one PDF from 1 to 20 JPEG or PNG images, one page each, in the order the file parts are sent. Photos are turned upright from their EXIF rotation. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+    "description": "Make one PDF from 1 to 20 JPEG or PNG images, one page each, in the order the file parts are sent. Photos are turned upright from their EXIF rotation. Returns a download link (1 hour).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -636,7 +636,7 @@
     "mode": "job",
     "data": false,
     "title": "HTML to PDF",
-    "description": "Print an HTML document to PDF with Chromium: your CSS and JavaScript run, with paper size, margins, header and footer. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Print an HTML document to PDF with Chromium: your CSS and JavaScript run, with paper size, margins, header and footer. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -740,7 +740,7 @@
     "mode": "job",
     "data": false,
     "title": "URL to PDF",
-    "description": "Print a public web page to PDF with Chromium, with paper size, margins, header and footer. Private and internal addresses are refused. Runs as a job on the worker. Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Print a public web page to PDF with Chromium, with paper size, margins, header and footer. Private and internal addresses are refused. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -831,7 +831,7 @@
     "mode": "job",
     "data": false,
     "title": "Markdown to PDF",
-    "description": "Turn Markdown (GitHub flavour: tables, task lists, code blocks) into a styled PDF, with paper size, margins, header and footer. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Turn Markdown (GitHub flavour: tables, task lists, code blocks) into a styled PDF, with paper size, margins, header and footer. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -935,7 +935,7 @@
     "mode": "job",
     "data": false,
     "title": "Word, Excel and PowerPoint to PDF",
-    "description": "Convert a Word, Excel, PowerPoint, OpenDocument, RTF, CSV or plain text file to PDF (LibreOffice). Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Convert a Word, Excel, PowerPoint, OpenDocument, RTF, CSV or plain text file to PDF (LibreOffice). Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -979,7 +979,7 @@
     "mode": "job",
     "data": false,
     "title": "OCR PDF",
-    "description": "Make a scanned PDF searchable (Tesseract), up to 20 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Make a scanned PDF searchable (Tesseract), up to 20 pages. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1027,7 +1027,7 @@
     "mode": "job",
     "data": false,
     "title": "Compress PDF",
-    "description": "Make a PDF smaller. Images are scaled to the resolution the page needs and photos and scans are stored as JPEG; text, fonts, vector drawings, links and form fields stay as they are. The result is never larger than the upload. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Make a PDF smaller. Images are scaled to the resolution the page needs and photos and scans are stored as JPEG; text, fonts, vector drawings, links and form fields stay as they are. The result is never larger than the upload. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1096,7 +1096,7 @@
     "mode": "job",
     "data": false,
     "title": "Watermark PDF",
-    "description": "Put a text or image watermark on every page, or on the pages listed, in the position the reader sees on rotated and cropped pages too. Text stays text (Helvetica, Latin characters); an image is stored once however many pages it is on. Up to 5000 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Put a text or image watermark on every page, or on the pages listed, in the position the reader sees on rotated and cropped pages too. Text stays text (Helvetica, Latin characters); an image is stored once however many pages it is on. Up to 5000 pages. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1222,7 +1222,7 @@
     "mode": "job",
     "data": false,
     "title": "PDF page numbers",
-    "description": "Number the pages of a PDF, with your own wording such as \"Page {n} of {total}\", in the corner the reader sees on rotated and cropped pages too. The numbers are real text. Up to 5000 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Number the pages of a PDF, with your own wording such as \"Page {n} of {total}\", in the corner the reader sees on rotated and cropped pages too. The numbers are real text. Up to 5000 pages. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1313,7 +1313,7 @@
     "mode": "sync",
     "data": true,
     "title": "PDF form fields",
-    "description": "List the fillable fields of a PDF form as JSON: fully qualified name, type, current value, the options a radio group, choice field or checkbox takes, required, read-only, multi-line, maximum length and page. A PDF without a form gives an empty list. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data.",
+    "description": "List the fillable fields of a PDF form as JSON: fully qualified name, type, current value, the options a radio group, choice field or checkbox takes, required, read-only, multi-line, maximum length and page. A PDF without a form gives an empty list. Returns data.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1350,7 +1350,7 @@
     "mode": "job",
     "data": false,
     "title": "Fill PDF form",
-    "description": "Fill the fields of a PDF form. Every value is drawn into the field, so it shows in every viewer and in print; checkboxes and radio groups take their real on values; unknown field names are reported with the closest real ones. flatten=true turns the values into page content and removes the form. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Fill the fields of a PDF form. Every value is drawn into the field, so it shows in every viewer and in print; checkboxes and radio groups take their real on values; unknown field names are reported with the closest real ones. flatten=true turns the values into page content and removes the form. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1409,7 +1409,7 @@
     "mode": "job",
     "data": false,
     "title": "Create fillable PDF form",
-    "description": "Make a PDF fillable: add form fields (text, checkbox, radio group, dropdown, list, signature) at positions in points from the top-left corner of the page as it is shown. Each field is drawn, so it shows in every viewer and in print, and can be filled with fill-form. Up to 200 fields and 5000 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Make a PDF fillable: add form fields (text, checkbox, radio group, dropdown, list, signature) at positions in points from the top-left corner of the page as it is shown. Each field is drawn, so it shows in every viewer and in print, and can be filled with fill-form. Up to 200 fields and 5000 pages. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1562,7 +1562,7 @@
     "mode": "sync",
     "data": false,
     "title": "Barcode",
-    "description": "Make a barcode or QR code (15 symbologies) as PNG, SVG or a one-page vector PDF. Content is checked per symbology: a missing EAN or UPC check digit is added, a wrong one is refused with the right digit. Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise).",
+    "description": "Make a barcode or QR code (15 symbologies) as PNG, SVG or a one-page vector PDF. Content is checked per symbology: a missing EAN or UPC check digit is added, a wrong one is refused with the right digit. Returns a download link (1 hour).",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1658,7 +1658,7 @@
     "mode": "job",
     "data": true,
     "title": "Read barcodes",
-    "description": "Find and decode the barcodes and QR codes in a PDF (up to 20 pages) or a PNG or JPEG image. Returns JSON with each code's page, type, text and position. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data. Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Find and decode the barcodes and QR codes in a PDF (up to 20 pages) or a PNG or JPEG image. Returns JSON with each code's page, type, text and position. Runs as a job on the worker. Returns data. If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1707,7 +1707,7 @@
     "mode": "job",
     "data": true,
     "title": "Find text in PDF",
-    "description": "Search a PDF's text for a word, a phrase or a regular expression. Returns JSON with each match's page, text, box in PDF points (from the top left of the page) and the line it is on; up to 10,000 matches over up to 300 pages. A scanned PDF has no text to search: run ocr first. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data. Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Search a PDF's text for a word, a phrase or a regular expression. Returns JSON with each match's page, text, box in PDF points (from the top left of the page) and the line it is on; up to 10,000 matches over up to 300 pages. A scanned PDF has no text to search: run ocr first. Runs as a job on the worker. Returns data. If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1763,7 +1763,7 @@
     "mode": "job",
     "data": true,
     "title": "PDF table extraction",
-    "description": "Find the tables in a PDF and return each one's page, box in PDF points and its rows of cell text as JSON, over up to 100 pages. Works on PDFs with a text layer whose tables have ruling lines, or with strategy=text whose columns are clearly aligned; a scanned PDF needs ocr first. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data. Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Find the tables in a PDF and return each one's page, box in PDF points and its rows of cell text as JSON, over up to 100 pages. Works on PDFs with a text layer whose tables have ruling lines, or with strategy=text whose columns are clearly aligned; a scanned PDF needs ocr first. Runs as a job on the worker. Returns data. If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1810,7 +1810,7 @@
     "mode": "job",
     "data": false,
     "title": "Split PDF by text",
-    "description": "Split a PDF into parts that each start at a page containing a text or a regular expression, such as every page that says \"Invoice number\". Pages before the first such page form a part of their own. Returns a ZIP of PDFs (at most 100 parts; PDFs of up to 300 pages). A scanned PDF needs ocr first. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Split a PDF into parts that each start at a page containing a text or a regular expression, such as every page that says \"Invoice number\". Pages before the first such page form a part of their own. Returns a ZIP of PDFs (at most 100 parts; PDFs of up to 300 pages). A scanned PDF needs ocr first. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1873,7 +1873,7 @@
     "mode": "job",
     "data": false,
     "title": "Split PDF by barcode",
-    "description": "Split a PDF into parts that each start at a page with a barcode or QR code, such as scanned batches with separator sheets; optionally only codes of some types or with a given value. Pages before the first such page form a part of their own. Returns a ZIP of PDFs (at most 100 parts; PDFs of up to 100 pages). Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Split a PDF into parts that each start at a page with a barcode or QR code, such as scanned batches with separator sheets; optionally only codes of some types or with a given value. Pages before the first such page form a part of their own. Returns a ZIP of PDFs (at most 100 parts; PDFs of up to 100 pages). Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1935,7 +1935,7 @@
     "mode": "job",
     "data": true,
     "title": "PDF to JSON",
-    "description": "Read a PDF as structured JSON: for each page its size, the text lines with their position, size and font size, and the tables found as rows of cell text. Positions are in points from the top left of the page. metadata=true adds the document properties. Up to 50 pages per request. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data. Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Read a PDF as structured JSON: for each page its size, the text lines with their position, size and font size, and the tables found as rows of cell text. Positions are in points from the top left of the page. metadata=true adds the document properties. Up to 50 pages per request. Runs as a job on the worker. Returns data. If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -1981,7 +1981,7 @@
     "mode": "job",
     "data": false,
     "title": "PDF to CSV",
-    "description": "Turn the tables of a PDF into CSV: all tables of the pages read, one after another with a blank line between, or the one you name. A PDF with no ruled table comes back as its text lines split into cells at wide gaps, and the X-Table-Source header says text-lines. Up to 50 pages per request. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Turn the tables of a PDF into CSV: all tables of the pages read, one after another with a blank line between, or the one you name. A PDF with no ruled table comes back as its text lines split into cells at wide gaps, and the X-Table-Source header says text-lines. Up to 50 pages per request. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2049,7 +2049,7 @@
     "mode": "job",
     "data": false,
     "title": "PDF to Excel",
-    "description": "Turn the tables of a PDF into an Excel workbook (.xlsx): one sheet per table, or one per page. Cells are text, never formulas. A PDF with no ruled table comes back as its text lines split into cells at wide gaps, one sheet per page, and the X-Table-Source header says text-lines. Up to 50 pages per request. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Turn the tables of a PDF into an Excel workbook (.xlsx): one sheet per table, or one per page. Cells are text, never formulas. A PDF with no ruled table comes back as its text lines split into cells at wide gaps, one sheet per page, and the X-Table-Source header says text-lines. Up to 50 pages per request. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2106,7 +2106,7 @@
     "mode": "job",
     "data": false,
     "title": "PDF to HTML",
-    "description": "Convert a PDF to one HTML file that keeps each line of text where it stands on the page. The HTML is cleaned: no scripts, no event handlers, nothing loaded from elsewhere. images=true adds the page images and returns a ZIP of the HTML and its PNG files. Up to 100 pages per request. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Convert a PDF to one HTML file that keeps each line of text where it stands on the page. The HTML is cleaned: no scripts, no event handlers, nothing loaded from elsewhere. images=true adds the page images and returns a ZIP of the HTML and its PNG files. Up to 100 pages per request. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2159,7 +2159,7 @@
     "mode": "job",
     "data": false,
     "title": "HTML template to PDF",
-    "description": "Fill an HTML template (Handlebars syntax) with JSON data and print it to PDF with Chromium: invoices, certificates, receipts, reports. A value the template prints that is missing from the data is refused with its path and line; output is HTML-escaped; formatting helpers for numbers, currencies and dates are built in. Send the template, or the id of one saved with the save_template tool. Same page options as from-html. Runs as a job on the worker. Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Fill an HTML template (Handlebars syntax) with JSON data and print it to PDF with Chromium: invoices, certificates, receipts, reports. A value the template prints that is missing from the data is refused with its path and line; output is HTML-escaped; formatting helpers for numbers, currencies and dates are built in. Send the template, or the id of one saved with the save_template tool. Same page options as from-html. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2265,7 +2265,7 @@
     "mode": "job",
     "data": true,
     "title": "Document parser",
-    "description": "Read fields and tables out of a PDF with a parser template: values found by regular expression, next to a label or inside a page region, typed as text, number, currency or date, and tables between start and end lines with fixed or detected columns. No AI: the same template gives the same answer. Built-in templates: invoice, receipt (they also return standard line items and a to-the-cent totals check). Format: https://pdfcog.com/docs/parser-templates/. Up to 100 pages. The built-in invoice and receipt templates read a scan of up to 10 pages by OCR (the answer says ocr: true; a line item corrected from its own arithmetic is marked repaired and passed is then never true; on a scan passed also needs every row's quantity × price to give its amount); a saved template needs ocr first for a scan. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data. Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Read fields and tables out of a PDF with a parser template: values found by regular expression, next to a label or inside a page region, typed as text, number, currency or date, and tables between start and end lines with fixed or detected columns. No AI: the same template gives the same answer. Built-in templates: invoice, receipt (they also return standard line items and a to-the-cent totals check). Format: https://pdfcog.com/docs/parser-templates/. Up to 100 pages. The built-in invoice and receipt templates read a scan of up to 10 pages by OCR (the answer says ocr: true; a line item corrected from its own arithmetic is marked repaired and passed is then never true; on a scan passed also needs every row's quantity × price to give its amount); a saved template needs ocr first for a scan. Runs as a job on the worker. Returns data. If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2355,6 +2355,10 @@
         "pages": {
           "type": "string",
           "description": "e.g. 1-3. Default: the first 100 pages."
+        },
+        "invoice": {
+          "type": "boolean",
+          "description": "true, with templateId invoice, adds an invoice object in the shape /api/v1/einvoice/* takes (only what was read) and invoiceMissing. Default false."
         }
       },
       "additionalProperties": false
@@ -2367,7 +2371,7 @@
     "mode": "job",
     "data": true,
     "title": "Document classifier",
-    "description": "Tell what kind of document a PDF is by rules, not AI: each class lists words that must all appear, words that count when they do, words that rule it out and regular expressions, with a minimum score. Returns every class ranked with its score and the rules that matched. Without classes, a built-in set: invoice, receipt, bank_statement, purchase_order, contract, resume. Reads the first 5 pages by default; a scan needs ocr first. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data. Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Tell what kind of document a PDF is by rules, not AI: each class lists words that must all appear, words that count when they do, words that rule it out and regular expressions, with a minimum score. Returns every class ranked with its score and the rules that matched. Without classes, a built-in set: invoice, receipt, bank_statement, purchase_order, contract, resume. Reads the first 5 pages by default; a scan needs ocr first. Runs as a job on the worker. Returns data. If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2454,7 +2458,7 @@
     "mode": "job",
     "data": false,
     "title": "Add text, images and links to a PDF",
-    "description": "Add text, images, links and rectangles to the pages of a PDF, at positions in points from the top-left corner of the page as it is shown. Text stays text: one of the 14 standard fonts, or Noto Sans or Noto Serif for Greek, Cyrillic and other scripts. Up to 100 items and 5000 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Add text, images, links and rectangles to the pages of a PDF, at positions in points from the top-left corner of the page as it is shown. Text stays text: one of the 14 standard fonts, or Noto Sans or Noto Serif for Greek, Cyrillic and other scripts. Up to 100 items and 5000 pages. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2625,7 +2629,7 @@
     "mode": "job",
     "data": false,
     "title": "Extract PDF attachments",
-    "description": "Get the files embedded in a PDF (document attachments and file attachment annotations) as a ZIP, or with listOnly=true a JSON list of each file's name, size and MIME type. Up to 100 files and 50 MiB unpacked. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Get the files embedded in a PDF (document attachments and file attachment annotations) as a ZIP, or with listOnly=true a JSON list of each file's name, size and MIME type. Up to 100 files and 50 MiB unpacked. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2674,7 +2678,7 @@
     "mode": "job",
     "data": false,
     "title": "Add attachments to PDF",
-    "description": "Embed files of any type in a PDF as document attachments, which readers list in their attachments panel. Send the PDF first and then 1 to 10 files, or their links in the same order. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Embed files of any type in a PDF as document attachments, which readers list in their attachments panel. Send the PDF first and then 1 to 10 files, or their links in the same order. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2727,7 +2731,7 @@
     "mode": "job",
     "data": false,
     "title": "Flatten PDF",
-    "description": "Flatten a PDF. mode forms (default) draws the form fields into the pages and removes the form; annotations also bakes comments, stamps, highlights and drawings into the pages; image renders every page as a picture (150 dpi by default) with no text layer, so nothing can be selected, searched or edited (up to 100 pages). Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Flatten a PDF. mode forms (default) draws the form fields into the pages and removes the form; annotations also bakes comments, stamps, highlights and drawings into the pages; image renders every page as a picture (150 dpi by default) with no text layer, so nothing can be selected, searched or edited (up to 100 pages). Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2788,7 +2792,7 @@
     "mode": "job",
     "data": false,
     "title": "Delete text from PDF",
-    "description": "Remove every match of a text, a list of texts or a regular expression from a PDF's pages. The characters are taken out of the page content, not covered, so search, copy and text extraction no longer find them; the rest of each line stays in place. Optionally draws a filled box where each match was. X-Matches-Found, X-Matches-Removed and X-Matches-Remaining give the counts. Text outside the page content (form field values /V and /DV, annotation and widget appearances /AP) is not edited: a match there is counted as found, not removed and remaining, so the counts do not claim it is gone. Annotation notes (/Contents) and author names (/T) are not changed. A single job stops expanding after 200000 glyph matches or 5000 form copies and counts the rest as not removed. Up to 300 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Remove every match of a text, a list of texts or a regular expression from a PDF's pages. The characters are taken out of the page content, not covered, so search, copy and text extraction no longer find them; the rest of each line stays in place. Optionally draws a filled box where each match was. X-Matches-Found, X-Matches-Removed and X-Matches-Remaining give the counts. Text outside the page content (form field values /V and /DV, annotation and widget appearances /AP) is not edited: a match there is counted as found, not removed and remaining, so the counts do not claim it is gone. Annotation notes (/Contents) and author names (/T) are not changed. A single job stops expanding after 200000 glyph matches or 5000 form copies and counts the rest as not removed. Up to 300 pages. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2855,7 +2859,7 @@
     "mode": "job",
     "data": false,
     "title": "Replace text in PDF",
-    "description": "Replace every match of a text, a list of texts or a regular expression with new text. The old characters are removed from the page content and the new text is drawn in their place, at their size (smaller if it would be wider) in a standard font. X-Matches-Found, X-Matches-Removed and X-Matches-Remaining give the counts. Text outside the page content (form field values /V and /DV, annotation and widget appearances /AP) is not edited: a match there is counted as found, not removed and remaining, so the counts do not claim it is gone. Annotation notes (/Contents) and author names (/T) are not changed. A single job stops expanding after 200000 glyph matches or 5000 form copies and counts the rest as not removed. Up to 300 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Replace every match of a text, a list of texts or a regular expression with new text. The old characters are removed from the page content and the new text is drawn in their place, at their size (smaller if it would be wider) in a standard font. X-Matches-Found, X-Matches-Removed and X-Matches-Remaining give the counts. Text outside the page content (form field values /V and /DV, annotation and widget appearances /AP) is not edited: a match there is counted as found, not removed and remaining, so the counts do not claim it is gone. Annotation notes (/Contents) and author names (/T) are not changed. A single job stops expanding after 200000 glyph matches or 5000 form copies and counts the rest as not removed. Up to 300 pages. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2955,7 +2959,7 @@
     "mode": "job",
     "data": false,
     "title": "Replace text with an image in PDF",
-    "description": "Replace every match of a text or a regular expression with an image (PNG or JPEG), fitted inside the box of the text with its proportions kept. The text itself is removed from the page content. X-Matches-Found, X-Matches-Removed and X-Matches-Remaining give the counts. Text outside the page content (form field values /V and /DV, annotation and widget appearances /AP) is not edited: a match there is counted as found, not removed and remaining, so the counts do not claim it is gone. Annotation notes (/Contents) and author names (/T) are not changed. A single job stops expanding after 200000 glyph matches or 5000 form copies and counts the rest as not removed. Up to 300 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Replace every match of a text or a regular expression with an image (PNG or JPEG), fitted inside the box of the text with its proportions kept. The text itself is removed from the page content. X-Matches-Found, X-Matches-Removed and X-Matches-Remaining give the counts. Text outside the page content (form field values /V and /DV, annotation and widget appearances /AP) is not edited: a match there is counted as found, not removed and remaining, so the counts do not claim it is gone. Annotation notes (/Contents) and author names (/T) are not changed. A single job stops expanding after 200000 glyph matches or 5000 form copies and counts the rest as not removed. Up to 300 pages. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3044,7 +3048,7 @@
     "mode": "job",
     "data": false,
     "title": "Merge any files to PDF",
-    "description": "Merge PDFs, images (JPEG, PNG, WebP, TIFF), Office and text files (docx, xlsx, pptx, odt, rtf, csv and more) and ZIPs of those into one PDF, in the order sent. Up to 20 files, 50 documents with ZIP contents, 500 pages. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Merge PDFs, images (JPEG, PNG, WebP, TIFF), Office and text files (docx, xlsx, pptx, odt, rtf, csv and more) and ZIPs of those into one PDF, in the order sent. Up to 20 files, 50 documents with ZIP contents, 500 pages. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3097,7 +3101,7 @@
     "mode": "job",
     "data": false,
     "title": "Email to PDF",
-    "description": "Convert an email (.eml or Outlook .msg) to PDF: From, To, Cc, Date and Subject, the HTML or text body, and the attachment names. Remote images stay blocked unless loadImages=true; attachments=merge appends PDF and image attachments. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Convert an email (.eml or Outlook .msg) to PDF: From, To, Cc, Date and Subject, the HTML or text body, and the attachment names. Remote images stay blocked unless loadImages=true; attachments=merge appends PDF and image attachments. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3177,7 +3181,7 @@
     "mode": "job",
     "data": false,
     "title": "Auto-rotate PDF",
-    "description": "Turn every page upright: by the direction of its text, or for scanned pages by Tesseract's orientation detection. Only the page rotation changes. Up to 20 pages per request; the X-Rotated-Pages header and the job's rotatedPages list the pages turned. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Turn every page upright: by the direction of its text, or for scanned pages by Tesseract's orientation detection. Only the page rotation changes. Up to 20 pages per request; the X-Rotated-Pages header and the job's rotatedPages list the pages turned. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3225,7 +3229,7 @@
     "mode": "job",
     "data": true,
     "title": "Decode email",
-    "description": "Read an email (.eml or Outlook .msg) as JSON: From, To, Cc, Bcc, Subject, Date, Message-ID, selected headers, the text and HTML bodies as sent, and each attachment's name, type and size. Nothing in the message runs. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data. Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Read an email (.eml or Outlook .msg) as JSON: From, To, Cc, Bcc, Subject, Date, Message-ID, selected headers, the text and HTML bodies as sent, and each attachment's name, type and size. Nothing in the message runs. Runs as a job on the worker. Returns data. If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3262,7 +3266,7 @@
     "mode": "job",
     "data": false,
     "title": "Extract email attachments",
-    "description": "Get the attachments of an email (.eml or Outlook .msg) as a ZIP, names made safe and unique; an attached message comes as .eml. skipInline=true leaves out images shown in the body. Up to 50 files and 64 MiB. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Get the attachments of an email (.eml or Outlook .msg) as a ZIP, names made safe and unique; an attached message comes as .eml. skipInline=true leaves out images shown in the body. Up to 50 files and 64 MiB. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3311,7 +3315,7 @@
     "mode": "job",
     "data": false,
     "title": "Spreadsheet to CSV, JSON, XML or HTML",
-    "description": "Convert a spreadsheet (xlsx, xls, ods or csv) to CSV, TXT (tab separated), JSON, XML or HTML. Cells hold values: formulas give their computed result. csv and txt write one sheet; json, xml and html every visible sheet (hidden sheets only with includeHidden=true) unless \"sheet\" names one. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns a temporary download link to the result (no key needed to download it; 1 hour unless expiresIn says otherwise). Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Convert a spreadsheet (xlsx, xls, ods or csv) to CSV, TXT (tab separated), JSON, XML or HTML. Cells hold values: formulas give their computed result. csv and txt write one sheet; json, xml and html every visible sheet (hidden sheets only with includeHidden=true) unless \"sheet\" names one. Runs as a job on the worker. Returns a download link (1 hour). If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3390,7 +3394,7 @@
     "mode": "job",
     "data": true,
     "title": "PDF to XML",
-    "description": "Read a PDF as XML: the to-json data with each page's size, text lines with position and font size, and tables as rows of cells. Positions are in points from the top left. metadata=true adds the document properties. Up to 50 pages per request. Runs as a job on the worker. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data. Runs on a worker; waits up to about 50 seconds, and otherwise returns a job id for pdf_job_status.",
+    "description": "Read a PDF as XML: the to-json data with each page's size, text lines with position and font size, and tables as rows of cells. Positions are in points from the top left. metadata=true adds the document properties. Up to 50 pages per request. Runs as a job on the worker. Returns data. If not done in about 50 seconds it returns a jobId; check it with pdf_job_status.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3436,7 +3440,7 @@
     "mode": "sync",
     "data": true,
     "title": "File hash",
-    "description": "Hash any file: SHA-256 by default, or SHA-1, MD5 or SHA-512, as hex, with its size. Answers at once with JSON. Give the input as \"url\" (a public web address of the file; best for large files) or inline as base64 (\"file\": {\"base64\", \"name\"}, up to 10 MiB in total). Returns the result as data.",
+    "description": "Hash any file: SHA-256 by default, or SHA-1, MD5 or SHA-512, as hex, with its size. Answers at once with JSON. Returns data.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -3471,6 +3475,1119 @@
             "sha512"
           ],
           "default": "sha256"
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "einvoice-validate",
+    "name": "pdf_einvoice_validate",
+    "path": "/api/v1/einvoice/validate",
+    "mode": "sync",
+    "data": true,
+    "title": "E-invoice validation",
+    "description": "Check an e-invoice against the EN 16931 core rules (totals to the cent, VAT categories and exemption reasons, seller and buyer identification) and, with a profile, the profile's rules (XRechnung BR-DE). Send the invoice as JSON, as Cross Industry Invoice XML (Factur-X, ZUGFeRD, XRechnung) or as a PDF with the XML embedded. Answers at once with every issue (rule, severity, message, path) and the invoice as read. The rule set is PDFCog rule set for the EN 16931 core subset (totals, VAT categories, XRechnung BR-DE rules); not the official schematron. Returns data.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "invoice": {
+          "type": "object",
+          "description": "The invoice model: a subset of EN 16931 that Factur-X, ZUGFeRD and XRechnung can all carry. Amounts are numbers in major units.",
+          "required": [
+            "number",
+            "issueDate",
+            "currency",
+            "seller",
+            "buyer",
+            "lines"
+          ],
+          "properties": {
+            "number": {
+              "type": "string"
+            },
+            "issueDate": {
+              "type": "string",
+              "description": "YYYY-MM-DD"
+            },
+            "dueDate": {
+              "type": "string"
+            },
+            "deliveryDate": {
+              "type": "string"
+            },
+            "deliveryCountry": {
+              "type": "string",
+              "description": "Deliver-to country (BT-80); needed for category K."
+            },
+            "deliveryCity": {
+              "type": "string"
+            },
+            "deliveryPostalCode": {
+              "type": "string"
+            },
+            "typeCode": {
+              "type": "string",
+              "enum": [
+                "380",
+                "381",
+                "384",
+                "389"
+              ],
+              "description": "380 invoice (default), 381 credit note."
+            },
+            "currency": {
+              "type": "string",
+              "description": "ISO 4217, for example EUR."
+            },
+            "buyerReference": {
+              "type": "string",
+              "description": "BT-10; required by XRechnung."
+            },
+            "seller": {
+              "type": "object",
+              "required": [
+                "name",
+                "address"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "vatId": {
+                  "type": "string",
+                  "description": "VAT identifier (BT-31 / BT-48), for example DE123456789."
+                },
+                "taxRegistration": {
+                  "type": "string"
+                },
+                "legalId": {
+                  "type": "string",
+                  "description": "Legal registration id (BT-30 / BT-47)."
+                },
+                "email": {
+                  "type": "string"
+                },
+                "address": {
+                  "type": "object",
+                  "required": [
+                    "country"
+                  ],
+                  "properties": {
+                    "street": {
+                      "type": "string"
+                    },
+                    "city": {
+                      "type": "string"
+                    },
+                    "postalCode": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "ISO 3166-1 alpha-2, for example DE."
+                    }
+                  }
+                },
+                "contact": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "phone": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "electronicAddress": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "scheme"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "scheme": {
+                      "type": "string",
+                      "description": "Electronic address scheme (EAS code), for example EM or 0204."
+                    }
+                  }
+                }
+              }
+            },
+            "buyer": {
+              "type": "object",
+              "required": [
+                "name",
+                "address"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "vatId": {
+                  "type": "string",
+                  "description": "VAT identifier (BT-31 / BT-48), for example DE123456789."
+                },
+                "taxRegistration": {
+                  "type": "string"
+                },
+                "legalId": {
+                  "type": "string",
+                  "description": "Legal registration id (BT-30 / BT-47)."
+                },
+                "email": {
+                  "type": "string"
+                },
+                "address": {
+                  "type": "object",
+                  "required": [
+                    "country"
+                  ],
+                  "properties": {
+                    "street": {
+                      "type": "string"
+                    },
+                    "city": {
+                      "type": "string"
+                    },
+                    "postalCode": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "ISO 3166-1 alpha-2, for example DE."
+                    }
+                  }
+                },
+                "contact": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "phone": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "electronicAddress": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "scheme"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "scheme": {
+                      "type": "string",
+                      "description": "Electronic address scheme (EAS code), for example EM or 0204."
+                    }
+                  }
+                }
+              }
+            },
+            "lines": {
+              "type": "array",
+              "maxItems": 1000,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "name",
+                  "quantity",
+                  "unitPrice",
+                  "vatCategory",
+                  "vatRate"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "quantity": {
+                    "type": "number"
+                  },
+                  "unitCode": {
+                    "type": "string",
+                    "description": "UN/ECE Rec 20 unit code; C62 when left out."
+                  },
+                  "unitPrice": {
+                    "type": "number",
+                    "description": "Net price per unit."
+                  },
+                  "vatCategory": {
+                    "type": "string",
+                    "enum": [
+                      "S",
+                      "Z",
+                      "E",
+                      "AE",
+                      "K",
+                      "G",
+                      "O"
+                    ]
+                  },
+                  "vatRate": {
+                    "type": "number",
+                    "description": "Percent. 0 for every category but S."
+                  },
+                  "lineNet": {
+                    "type": "number",
+                    "description": "Derived from quantity and unitPrice when left out."
+                  },
+                  "exemptionReason": {
+                    "type": "string",
+                    "description": "VAT exemption reason text (BT-120); needed for E, AE, K, G, O unless a code is given."
+                  },
+                  "exemptionReasonCode": {
+                    "type": "string",
+                    "description": "VAT exemption reason code (BT-121), for example VATEX-EU-IC."
+                  }
+                }
+              }
+            },
+            "paymentMeans": {
+              "type": "object",
+              "required": [
+                "code"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "description": "UNTDID 4461 code, for example 58 (SEPA credit transfer)."
+                },
+                "iban": {
+                  "type": "string"
+                },
+                "bic": {
+                  "type": "string"
+                }
+              }
+            },
+            "totals": {
+              "type": "object",
+              "description": "Optional. When sent, the totals must match the lines to the cent.",
+              "required": [
+                "lineNet",
+                "taxBasis",
+                "taxTotal",
+                "grandTotal"
+              ],
+              "properties": {
+                "lineNet": {
+                  "type": "number"
+                },
+                "taxBasis": {
+                  "type": "number"
+                },
+                "taxTotal": {
+                  "type": "number"
+                },
+                "grandTotal": {
+                  "type": "number"
+                },
+                "due": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "file": {
+          "type": "object",
+          "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+          "required": [
+            "base64"
+          ],
+          "properties": {
+            "base64": {
+              "type": "string",
+              "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+            },
+            "name": {
+              "type": "string",
+              "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+            }
+          }
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+        },
+        "profile": {
+          "type": "string",
+          "enum": [
+            "factur-x-en16931",
+            "zugferd-en16931",
+            "xrechnung"
+          ],
+          "description": "Profile whose rules to apply."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "einvoice-create",
+    "name": "pdf_einvoice_create",
+    "path": "/api/v1/einvoice/create",
+    "mode": "sync",
+    "data": true,
+    "title": "E-invoice create",
+    "description": "Write an invoice as Cross Industry Invoice XML for a profile: factur-x-en16931, zugferd-en16931 or xrechnung (XRechnung 3.0, with the BR-DE rules checked first). The invoice is checked before it is written; one that breaks a rule is refused with the first errors. Answers at once with JSON { xml, profile, filename, conformance, issues }, or the XML itself with format=xml. Returns data.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "invoice": {
+          "type": "object",
+          "description": "The invoice model: a subset of EN 16931 that Factur-X, ZUGFeRD and XRechnung can all carry. Amounts are numbers in major units.",
+          "required": [
+            "number",
+            "issueDate",
+            "currency",
+            "seller",
+            "buyer",
+            "lines"
+          ],
+          "properties": {
+            "number": {
+              "type": "string"
+            },
+            "issueDate": {
+              "type": "string",
+              "description": "YYYY-MM-DD"
+            },
+            "dueDate": {
+              "type": "string"
+            },
+            "deliveryDate": {
+              "type": "string"
+            },
+            "deliveryCountry": {
+              "type": "string",
+              "description": "Deliver-to country (BT-80); needed for category K."
+            },
+            "deliveryCity": {
+              "type": "string"
+            },
+            "deliveryPostalCode": {
+              "type": "string"
+            },
+            "typeCode": {
+              "type": "string",
+              "enum": [
+                "380",
+                "381",
+                "384",
+                "389"
+              ],
+              "description": "380 invoice (default), 381 credit note."
+            },
+            "currency": {
+              "type": "string",
+              "description": "ISO 4217, for example EUR."
+            },
+            "buyerReference": {
+              "type": "string",
+              "description": "BT-10; required by XRechnung."
+            },
+            "seller": {
+              "type": "object",
+              "required": [
+                "name",
+                "address"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "vatId": {
+                  "type": "string",
+                  "description": "VAT identifier (BT-31 / BT-48), for example DE123456789."
+                },
+                "taxRegistration": {
+                  "type": "string"
+                },
+                "legalId": {
+                  "type": "string",
+                  "description": "Legal registration id (BT-30 / BT-47)."
+                },
+                "email": {
+                  "type": "string"
+                },
+                "address": {
+                  "type": "object",
+                  "required": [
+                    "country"
+                  ],
+                  "properties": {
+                    "street": {
+                      "type": "string"
+                    },
+                    "city": {
+                      "type": "string"
+                    },
+                    "postalCode": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "ISO 3166-1 alpha-2, for example DE."
+                    }
+                  }
+                },
+                "contact": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "phone": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "electronicAddress": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "scheme"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "scheme": {
+                      "type": "string",
+                      "description": "Electronic address scheme (EAS code), for example EM or 0204."
+                    }
+                  }
+                }
+              }
+            },
+            "buyer": {
+              "type": "object",
+              "required": [
+                "name",
+                "address"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "vatId": {
+                  "type": "string",
+                  "description": "VAT identifier (BT-31 / BT-48), for example DE123456789."
+                },
+                "taxRegistration": {
+                  "type": "string"
+                },
+                "legalId": {
+                  "type": "string",
+                  "description": "Legal registration id (BT-30 / BT-47)."
+                },
+                "email": {
+                  "type": "string"
+                },
+                "address": {
+                  "type": "object",
+                  "required": [
+                    "country"
+                  ],
+                  "properties": {
+                    "street": {
+                      "type": "string"
+                    },
+                    "city": {
+                      "type": "string"
+                    },
+                    "postalCode": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "ISO 3166-1 alpha-2, for example DE."
+                    }
+                  }
+                },
+                "contact": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "phone": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "electronicAddress": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "scheme"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "scheme": {
+                      "type": "string",
+                      "description": "Electronic address scheme (EAS code), for example EM or 0204."
+                    }
+                  }
+                }
+              }
+            },
+            "lines": {
+              "type": "array",
+              "maxItems": 1000,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "name",
+                  "quantity",
+                  "unitPrice",
+                  "vatCategory",
+                  "vatRate"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "quantity": {
+                    "type": "number"
+                  },
+                  "unitCode": {
+                    "type": "string",
+                    "description": "UN/ECE Rec 20 unit code; C62 when left out."
+                  },
+                  "unitPrice": {
+                    "type": "number",
+                    "description": "Net price per unit."
+                  },
+                  "vatCategory": {
+                    "type": "string",
+                    "enum": [
+                      "S",
+                      "Z",
+                      "E",
+                      "AE",
+                      "K",
+                      "G",
+                      "O"
+                    ]
+                  },
+                  "vatRate": {
+                    "type": "number",
+                    "description": "Percent. 0 for every category but S."
+                  },
+                  "lineNet": {
+                    "type": "number",
+                    "description": "Derived from quantity and unitPrice when left out."
+                  },
+                  "exemptionReason": {
+                    "type": "string",
+                    "description": "VAT exemption reason text (BT-120); needed for E, AE, K, G, O unless a code is given."
+                  },
+                  "exemptionReasonCode": {
+                    "type": "string",
+                    "description": "VAT exemption reason code (BT-121), for example VATEX-EU-IC."
+                  }
+                }
+              }
+            },
+            "paymentMeans": {
+              "type": "object",
+              "required": [
+                "code"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "description": "UNTDID 4461 code, for example 58 (SEPA credit transfer)."
+                },
+                "iban": {
+                  "type": "string"
+                },
+                "bic": {
+                  "type": "string"
+                }
+              }
+            },
+            "totals": {
+              "type": "object",
+              "description": "Optional. When sent, the totals must match the lines to the cent.",
+              "required": [
+                "lineNet",
+                "taxBasis",
+                "taxTotal",
+                "grandTotal"
+              ],
+              "properties": {
+                "lineNet": {
+                  "type": "number"
+                },
+                "taxBasis": {
+                  "type": "number"
+                },
+                "taxTotal": {
+                  "type": "number"
+                },
+                "grandTotal": {
+                  "type": "number"
+                },
+                "due": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "profile": {
+          "type": "string",
+          "enum": [
+            "factur-x-en16931",
+            "zugferd-en16931",
+            "xrechnung"
+          ],
+          "description": "Required."
+        },
+        "format": {
+          "type": "string",
+          "description": "json (default) or xml.",
+          "enum": [
+            "json",
+            "xml"
+          ]
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "einvoice-embed",
+    "name": "pdf_einvoice_embed",
+    "path": "/api/v1/einvoice/embed",
+    "mode": "sync",
+    "data": false,
+    "title": "E-invoice embed",
+    "description": "Attach the invoice XML to a PDF/A-3 PDF as factur-x.xml (or xrechnung.xml), the way Factur-X, ZUGFeRD and XRechnung PDFs carry it. Send the invoice as JSON with a profile (it is checked and written first), or as ready XML. The PDF must already claim PDF/A-3 in its metadata: PDFCog does not convert a PDF to PDF/A-3 yet and answers pdfa_base_required for any other PDF, and it does not check that the base PDF really conforms (embedding keeps its claim and adds the attachment and Factur-X metadata; fonts, colours and the rest stay as they are). Answers at once with the PDF. Returns a download link (1 hour).",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "object",
+          "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+          "required": [
+            "base64"
+          ],
+          "properties": {
+            "base64": {
+              "type": "string",
+              "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+            },
+            "name": {
+              "type": "string",
+              "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+            }
+          }
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
+        },
+        "invoice": {
+          "type": "object",
+          "description": "The invoice model: a subset of EN 16931 that Factur-X, ZUGFeRD and XRechnung can all carry. Amounts are numbers in major units.",
+          "required": [
+            "number",
+            "issueDate",
+            "currency",
+            "seller",
+            "buyer",
+            "lines"
+          ],
+          "properties": {
+            "number": {
+              "type": "string"
+            },
+            "issueDate": {
+              "type": "string",
+              "description": "YYYY-MM-DD"
+            },
+            "dueDate": {
+              "type": "string"
+            },
+            "deliveryDate": {
+              "type": "string"
+            },
+            "deliveryCountry": {
+              "type": "string",
+              "description": "Deliver-to country (BT-80); needed for category K."
+            },
+            "deliveryCity": {
+              "type": "string"
+            },
+            "deliveryPostalCode": {
+              "type": "string"
+            },
+            "typeCode": {
+              "type": "string",
+              "enum": [
+                "380",
+                "381",
+                "384",
+                "389"
+              ],
+              "description": "380 invoice (default), 381 credit note."
+            },
+            "currency": {
+              "type": "string",
+              "description": "ISO 4217, for example EUR."
+            },
+            "buyerReference": {
+              "type": "string",
+              "description": "BT-10; required by XRechnung."
+            },
+            "seller": {
+              "type": "object",
+              "required": [
+                "name",
+                "address"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "vatId": {
+                  "type": "string",
+                  "description": "VAT identifier (BT-31 / BT-48), for example DE123456789."
+                },
+                "taxRegistration": {
+                  "type": "string"
+                },
+                "legalId": {
+                  "type": "string",
+                  "description": "Legal registration id (BT-30 / BT-47)."
+                },
+                "email": {
+                  "type": "string"
+                },
+                "address": {
+                  "type": "object",
+                  "required": [
+                    "country"
+                  ],
+                  "properties": {
+                    "street": {
+                      "type": "string"
+                    },
+                    "city": {
+                      "type": "string"
+                    },
+                    "postalCode": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "ISO 3166-1 alpha-2, for example DE."
+                    }
+                  }
+                },
+                "contact": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "phone": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "electronicAddress": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "scheme"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "scheme": {
+                      "type": "string",
+                      "description": "Electronic address scheme (EAS code), for example EM or 0204."
+                    }
+                  }
+                }
+              }
+            },
+            "buyer": {
+              "type": "object",
+              "required": [
+                "name",
+                "address"
+              ],
+              "properties": {
+                "name": {
+                  "type": "string"
+                },
+                "vatId": {
+                  "type": "string",
+                  "description": "VAT identifier (BT-31 / BT-48), for example DE123456789."
+                },
+                "taxRegistration": {
+                  "type": "string"
+                },
+                "legalId": {
+                  "type": "string",
+                  "description": "Legal registration id (BT-30 / BT-47)."
+                },
+                "email": {
+                  "type": "string"
+                },
+                "address": {
+                  "type": "object",
+                  "required": [
+                    "country"
+                  ],
+                  "properties": {
+                    "street": {
+                      "type": "string"
+                    },
+                    "city": {
+                      "type": "string"
+                    },
+                    "postalCode": {
+                      "type": "string"
+                    },
+                    "country": {
+                      "type": "string",
+                      "description": "ISO 3166-1 alpha-2, for example DE."
+                    }
+                  }
+                },
+                "contact": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string"
+                    },
+                    "phone": {
+                      "type": "string"
+                    },
+                    "email": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "electronicAddress": {
+                  "type": "object",
+                  "required": [
+                    "id",
+                    "scheme"
+                  ],
+                  "properties": {
+                    "id": {
+                      "type": "string"
+                    },
+                    "scheme": {
+                      "type": "string",
+                      "description": "Electronic address scheme (EAS code), for example EM or 0204."
+                    }
+                  }
+                }
+              }
+            },
+            "lines": {
+              "type": "array",
+              "maxItems": 1000,
+              "items": {
+                "type": "object",
+                "required": [
+                  "id",
+                  "name",
+                  "quantity",
+                  "unitPrice",
+                  "vatCategory",
+                  "vatRate"
+                ],
+                "properties": {
+                  "id": {
+                    "type": "string"
+                  },
+                  "name": {
+                    "type": "string"
+                  },
+                  "quantity": {
+                    "type": "number"
+                  },
+                  "unitCode": {
+                    "type": "string",
+                    "description": "UN/ECE Rec 20 unit code; C62 when left out."
+                  },
+                  "unitPrice": {
+                    "type": "number",
+                    "description": "Net price per unit."
+                  },
+                  "vatCategory": {
+                    "type": "string",
+                    "enum": [
+                      "S",
+                      "Z",
+                      "E",
+                      "AE",
+                      "K",
+                      "G",
+                      "O"
+                    ]
+                  },
+                  "vatRate": {
+                    "type": "number",
+                    "description": "Percent. 0 for every category but S."
+                  },
+                  "lineNet": {
+                    "type": "number",
+                    "description": "Derived from quantity and unitPrice when left out."
+                  },
+                  "exemptionReason": {
+                    "type": "string",
+                    "description": "VAT exemption reason text (BT-120); needed for E, AE, K, G, O unless a code is given."
+                  },
+                  "exemptionReasonCode": {
+                    "type": "string",
+                    "description": "VAT exemption reason code (BT-121), for example VATEX-EU-IC."
+                  }
+                }
+              }
+            },
+            "paymentMeans": {
+              "type": "object",
+              "required": [
+                "code"
+              ],
+              "properties": {
+                "code": {
+                  "type": "string",
+                  "description": "UNTDID 4461 code, for example 58 (SEPA credit transfer)."
+                },
+                "iban": {
+                  "type": "string"
+                },
+                "bic": {
+                  "type": "string"
+                }
+              }
+            },
+            "totals": {
+              "type": "object",
+              "description": "Optional. When sent, the totals must match the lines to the cent.",
+              "required": [
+                "lineNet",
+                "taxBasis",
+                "taxTotal",
+                "grandTotal"
+              ],
+              "properties": {
+                "lineNet": {
+                  "type": "number"
+                },
+                "taxBasis": {
+                  "type": "number"
+                },
+                "taxTotal": {
+                  "type": "number"
+                },
+                "grandTotal": {
+                  "type": "number"
+                },
+                "due": {
+                  "type": "number"
+                }
+              }
+            }
+          }
+        },
+        "xml": {
+          "type": "string",
+          "description": "Instead of invoice: ready Cross Industry Invoice XML as text."
+        },
+        "profile": {
+          "type": "string",
+          "enum": [
+            "factur-x-en16931",
+            "zugferd-en16931",
+            "xrechnung"
+          ],
+          "description": "Required with invoice."
+        }
+      },
+      "additionalProperties": false
+    }
+  },
+  {
+    "id": "einvoice-extract",
+    "name": "pdf_einvoice_extract",
+    "path": "/api/v1/einvoice/extract",
+    "mode": "sync",
+    "data": true,
+    "title": "E-invoice extract",
+    "description": "Read the invoice out of an e-invoice PDF (Factur-X, ZUGFeRD, XRechnung): the embedded XML as it is, and the invoice as JSON in the invoice model, with the profile the XML declares and the issues the core rules find. A PDF with no embedded invoice XML is refused with no_einvoice_xml; for an ordinary invoice PDF use parse-document. Answers at once. Returns data.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "object",
+          "description": "A file inside a JSON body. All files of one request may decode to 10 MiB together; send larger files by url.",
+          "required": [
+            "base64"
+          ],
+          "properties": {
+            "base64": {
+              "type": "string",
+              "description": "The file's bytes as base64. A data: URL prefix and line breaks are accepted."
+            },
+            "name": {
+              "type": "string",
+              "description": "The file name with its extension, for example report.pdf. Office files need the extension."
+            }
+          }
+        },
+        "url": {
+          "type": "string",
+          "format": "uri",
+          "description": "Instead of file: a public http or https address to download the file from (ports 80 and 443, up to 5 redirects, 20 seconds). Send file or url, not both."
         }
       },
       "additionalProperties": false

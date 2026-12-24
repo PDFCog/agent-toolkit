@@ -7,6 +7,7 @@ import time
 from typing import Any, Callable, Dict, Iterable, List, Optional
 
 from .client import OPERATIONS, PDFCog, PDFCogError
+from ._workflows import workflow_specs
 
 JOB_STATUS_TOOL = {
     "name": "pdf_job_status",
@@ -16,8 +17,11 @@ JOB_STATUS_TOOL = {
                     "required": ["jobId"], "additionalProperties": False},
 }
 
-# Good defaults for agents: the data readers and the everyday file operations. Pass include=None for all 51.
-DEFAULT_TOOLS = (
+# Workflow tools: plan, run a chain, explain an error, check the account. Always offered first.
+WORKFLOW_TOOLS = ("pdfcog_get_started", "pdfcog_plan_workflow", "pdfcog_run_pipeline", "pdfcog_explain_error")
+
+# Good defaults for agents: the workflow tools, the data readers and the everyday file operations. Pass include=None for all 51 operations.
+DEFAULT_TOOLS = WORKFLOW_TOOLS + (
     "pdf_parse_document", "pdf_classify_document", "pdf_to_text", "pdf_find_text", "pdf_find_tables",
     "pdf_info", "pdf_ocr", "pdf_merge", "pdf_split", "pdf_compress", "pdf_from_html", "pdf_from_url",
     "pdf_to_csv", "pdf_fill_form", "pdf_form_fields",
@@ -51,8 +55,8 @@ def _local_props(schema: Dict[str, Any]) -> Dict[str, Any]:
 
 def tool_specs(include: Optional[Iterable[str]] = DEFAULT_TOOLS, *, local_files: bool = False) -> List[Dict[str, Any]]:
     """name, description and JSON schema of each tool, in the API's order."""
-    wanted = None if include is None else {i.replace("-", "_") if i.startswith("pdf_") else "pdf_" + i.replace("-", "_") for i in include}
-    specs = []
+    wanted = None if include is None else {i if i.startswith("pdfcog_") else i.replace("-", "_") if i.startswith("pdf_") else "pdf_" + i.replace("-", "_") for i in include}
+    specs = [w for w in workflow_specs() if wanted is None or w["name"] in wanted]
     for op in OPERATIONS:
         if wanted is not None and op["name"] not in wanted:
             continue
@@ -83,7 +87,10 @@ def tool_function(client: PDFCog, spec: Dict[str, Any], max_chars: int) -> Calla
     """The function an agent calls: runs the operation and answers with JSON text (errors included)."""
     def call(**kwargs: Any) -> str:
         try:
-            result = job_status(client, kwargs.get("jobId")) if spec["op"] is None else client.run(spec["op"], **kwargs)
+            if spec["op"] == "workflow":
+                result = spec["call"](client, kwargs)
+            else:
+                result = job_status(client, kwargs.get("jobId")) if spec["op"] is None else client.run(spec["op"], **kwargs)
         except PDFCogError as err:
             result = err.to_dict()
         except Exception as err:  # an agent should read the problem, not crash the run

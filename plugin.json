@@ -1,0 +1,8 @@
+{
+  "name": "pdfcog",
+  "version": "0.1.0",
+  "description": "Do whole PDF jobs with PDFCog: read invoices into JSON with a totals check, make legally valid e-invoices, merge, OCR, compress, fill forms and generate PDFs from templates.",
+  "homepage": "https://pdfcog.com/docs/ai-onboarding/",
+  "skills": "./skills",
+  "mcpServers": "./mcp.json"
+}

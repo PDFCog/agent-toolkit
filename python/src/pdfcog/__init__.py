@@ -2,4 +2,4 @@
 from .client import OPERATIONS, PDFCog, PDFCogError, operation
 
 __all__ = ["PDFCog", "PDFCogError", "OPERATIONS", "operation"]
-__version__ = "0.1.0"
+__version__ = "0.2.0"

@@ -1,8 +1,9 @@
-# pdfcog: PDF and invoice tools for Python, LangChain and LlamaIndex
+# pdfcog: PDF and invoice tools for Python, the terminal, LangChain and LlamaIndex
 
-The official Python client for the [PDFCog API](https://pdfcog.com). It covers all 51 PDF operations
-(convert, merge, compress, OCR, forms, barcodes and more) and reads invoices into JSON line items
-with a totals check. LangChain and LlamaIndex tools are included, so an agent can call any operation.
+The official Python client and command line tool for the [PDFCog API](https://pdfcog.com). It covers all 55 operations
+(convert, merge, compress, OCR, forms, barcodes, e-invoices and more) and reads invoices into JSON line items
+with a totals check. The `pdfcog` command runs them from a terminal, and LangChain and LlamaIndex tools are
+included, so an agent can call any operation.
 
 ```bash
 pip install pdfcog                 # client only, no dependencies
@@ -10,6 +11,28 @@ pip install "pdfcog[langchain]"    # + LangChain tools
 pip install "pdfcog[llamaindex]"   # + LlamaIndex tools (Python 3.10+)
 export PDFCOG_API_KEY=pdfcog_live_...   # free key: https://pdfcog.com/signup/
 ```
+
+## Command line
+
+```bash
+pdfcog login                                  # paste a key at the hidden prompt (or set PDFCOG_API_KEY)
+pdfcog status                                 # sign-in, plan, requests left
+pdfcog parse-document invoice.pdf --template-id invoice
+pdfcog compress report.pdf -o small.pdf
+pdfcog plan "read supplier invoices into a spreadsheet"
+pdfcog pipeline scan.pdf --step ocr --step compress:level=strong        # a dry run unless --run
+```
+
+Made for scripts and AI agents that work in a shell:
+
+- Every operation is a command with the same id; its fields are flags (`pageSize` is `--page-size`).
+  `pdfcog ops` lists them and `pdfcog ID --help` shows one. A file is a local path, a link or `-` (stdin).
+- Output is JSON on stdout with `--json` or when stdout is not a terminal. Errors are JSON on stderr:
+  `{"error": {"message", "code", "exitCode", "hint"}}`.
+- Exit codes: 0 ok, 1 failed, 2 wrong usage, 3 not signed in, 4 limit reached, 5 network, 6 still running.
+- The key is never printed and never taken as an argument. `pdfcog login` stores it in a file only you
+  can read; `PDFCOG_API_KEY` wins over it.
+- `pdfcog guide` prints the guide for agents. Full docs: https://pdfcog.com/docs/cli/
 
 ## Plain client
 
@@ -28,14 +51,15 @@ Every operation works by id (`"compress"`) or tool name (`"pdf_compress"`). File
 with a temporary download link, and data operations answer with data. Jobs are followed for up to
 `wait` seconds (300 by default). After that, you get `{jobId, status}`, and `pdf.job(jobId)` finishes it.
 Failures raise `PDFCogError` (`.status`, `.code`). The client uses only the standard library.
+`pdf.upload("compress", [("file", "big.pdf", data)])` sends a file as a multipart upload, for files over 10 MiB.
 
 ## LangChain
 
 ```python
 from pdfcog.langchain import PDFCogToolkit
 
-tools = PDFCogToolkit().get_tools()                 # 15 everyday tools + pdf_job_status
-tools = PDFCogToolkit(include=None).get_tools()     # all 51 operations + pdf_job_status
+tools = PDFCogToolkit().get_tools()                 # 4 workflow tools + 15 everyday tools + pdf_job_status
+tools = PDFCogToolkit(include=None).get_tools()     # all 55 operations + workflow tools + pdf_job_status
 tools = PDFCogToolkit(include=["parse-document", "ocr"]).get_tools()
 ```
 
@@ -46,6 +70,12 @@ from pdfcog.llamaindex import PDFCogToolSpec
 
 tools = PDFCogToolSpec().to_tool_list()
 ```
+
+## Workflow tools
+
+Four tools let an agent do a whole job, not one call: `pdfcog_get_started` (plan and requests left),
+`pdfcog_plan_workflow` (a goal in words to ordered steps), `pdfcog_run_pipeline` (up to 6 operations in a row;
+a dry run unless `dryRun` is false) and `pdfcog_explain_error` (cause, fix, next tool). They match the MCP server's.
 
 ## How the tools behave
 
@@ -61,6 +91,7 @@ tools = PDFCogToolSpec().to_tool_list()
 
 ## Links
 
+- Command line guide: https://pdfcog.com/docs/cli/
 - Python guide: https://pdfcog.com/docs/python/
 - API reference: https://pdfcog.com/api-reference/
 - Invoice parser: https://pdfcog.com/invoice-parser-api/

@@ -21,8 +21,6 @@ def test_live_info_and_merge_link():
 
 
 def test_live_invoice_through_both_frameworks():
-    pytest.importorskip("langchain_core")
-    pytest.importorskip("llama_index.core")
     lc = pytest.importorskip("pdfcog.langchain")
     li = pytest.importorskip("pdfcog.llamaindex")
     tool = {t.name: t for t in lc.PDFCogToolkit(include=["parse-document"]).get_tools()}["pdf_parse_document"]

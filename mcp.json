@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "pdfcog": {
+      "type": "http",
+      "url": "https://api.pdfcog.com/mcp"
+    }
+  }
+}

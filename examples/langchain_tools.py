@@ -4,6 +4,6 @@ Pass `tools` to any LangChain agent (create_react_agent, create_agent, ...).
 """
 from pdfcog.langchain import PDFCogToolkit
 
-tools = PDFCogToolkit().get_tools()   # 15 everyday tools + pdf_job_status; include=None gives all 51
+tools = PDFCogToolkit().get_tools()   # 4 workflow tools + 15 everyday tools + pdf_job_status; include=None gives all 55 operations
 for t in tools:
     print(t.name, "-", t.description.split(". ")[0])

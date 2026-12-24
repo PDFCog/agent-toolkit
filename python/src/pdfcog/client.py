@@ -16,6 +16,7 @@ import http.client
 import json
 import os
 import re
+import secrets
 import time
 import urllib.error
 import urllib.request
@@ -26,7 +27,7 @@ from typing import Any, Dict, List, Optional
 __all__ = ["PDFCog", "PDFCogError", "OPERATIONS", "operation"]
 
 DEFAULT_BASE_URL = "https://api.pdfcog.com"
-USER_AGENT = "pdfcog-python/0.1.0"
+USER_AGENT = "pdfcog-python/0.2.0"
 JOB_ID = re.compile(r"^[A-Za-z0-9_-]{6,80}$")
 # Fields of a finished job worth keeping next to its download link.
 JOB_EXTRAS = ("rotatedPages", "undeterminedPages", "textMatches", "inputBytes", "tableSource", "outputBytes", "timing")
@@ -105,19 +106,21 @@ class PDFCog:
         self.wait = wait
         self.poll_interval = poll_interval
         self.files_dir = Path(files_dir).resolve() if files_dir else None
+        self.user_agent = USER_AGENT
 
     # -- HTTP --------------------------------------------------------------------------------
 
-    def _request(self, method: str, path: str, body: Optional[Dict[str, Any]] = None) -> tuple[int, Any]:
+    def _request(self, method: str, path: str, body: Optional[Dict[str, Any]] = None, *,
+                 raw: Optional[bytes] = None, content_type: str = "application/json") -> tuple[int, Any]:
         if not self.api_key:
             raise PDFCogError("No PDFCog API key. Pass api_key= or set PDFCOG_API_KEY.", code="no_api_key")
-        data = json.dumps(body).encode("utf-8") if body is not None else None
+        data = raw if raw is not None else json.dumps(body).encode("utf-8") if body is not None else None
         req = urllib.request.Request(self.base_url + path, data=data, method=method)
         req.add_unredirected_header("Authorization", f"Bearer {self.api_key}")
         req.add_header("Accept", "application/json")
-        req.add_header("User-Agent", USER_AGENT)
+        req.add_header("User-Agent", self.user_agent)
         if data is not None:
-            req.add_header("Content-Type", "application/json")
+            req.add_header("Content-Type", content_type)
         try:
             with _OPENER.open(req, timeout=self.timeout) as res:
                 return res.status, _decode(res.read(), res.headers.get("Content-Type", ""))
@@ -184,6 +187,24 @@ class PDFCog:
             body["output"] = "link"
         deadline = time.monotonic() + self.wait
         status, answer = self._request("POST", op["path"], body)
+        return self._finish(op, status, answer, deadline)
+
+    def upload(self, op_key: str, files: List[tuple], **args: Any) -> Dict[str, Any]:
+        """Run an operation with files sent as a multipart upload (for files too big for JSON).
+
+        files is a list of (field, file name, bytes), for example [("file", "scan.pdf", data)];
+        repeat the field for operations that take several files. Other arguments are form fields.
+        """
+        op = operation(op_key)
+        fields = {k: v for k, v in args.items() if v is not None and k not in ("callback", "async")}
+        if not op["data"]:
+            fields["output"] = "link"
+        raw, content_type = _multipart(fields, files)
+        deadline = time.monotonic() + self.wait
+        status, answer = self._request("POST", op["path"], raw=raw, content_type=content_type)
+        return self._finish(op, status, answer, deadline)
+
+    def _finish(self, op: Dict[str, Any], status: int, answer: Any, deadline: float) -> Dict[str, Any]:
         if status == 202:
             job_id = (answer or {}).get("jobId") if isinstance(answer, dict) else None
             if not job_id:
@@ -230,6 +251,30 @@ class PDFCog:
                 return {"jobId": job_id, "status": state or "running", "percent": view.get("percent", 0),
                         "note": "Still running. Check again later with job(jobId) or the pdf_job_status tool."}
             time.sleep(self.poll_interval)
+
+
+def _form_value(value: Any) -> str:
+    if isinstance(value, bool):
+        return "true" if value else "false"
+    if isinstance(value, (dict, list)):
+        return json.dumps(value, ensure_ascii=False)
+    return str(value)
+
+
+def _multipart(fields: Dict[str, Any], files: List[tuple]) -> tuple[bytes, str]:
+    """A multipart/form-data body: plain fields first, then the files."""
+    boundary = "pdfcog" + secrets.token_hex(16)
+    out: List[bytes] = []
+    for key, value in fields.items():
+        out.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{key}"\r\n\r\n'.encode("utf-8"))
+        out.append(_form_value(value).encode("utf-8") + b"\r\n")
+    for field, name, data in files:
+        safe = re.sub(r'["\r\n\\]', "_", str(name or "file"))
+        out.append(f'--{boundary}\r\nContent-Disposition: form-data; name="{field}"; filename="{safe}"\r\n'
+                   f"Content-Type: application/octet-stream\r\n\r\n".encode("utf-8"))
+        out.append(bytes(data) + b"\r\n")
+    out.append(f"--{boundary}--\r\n".encode("ascii"))
+    return b"".join(out), f"multipart/form-data; boundary={boundary}"
 
 
 def _decode(raw: bytes, content_type: str) -> Any:

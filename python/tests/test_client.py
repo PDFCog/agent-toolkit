@@ -61,8 +61,7 @@ def test_wait_runs_out_returns_job_id(api):
     assert out["jobId"] == "s" * 32 and out["status"] == "running" and "note" in out
 
 
-def test_api_errors_and_bad_key(api, monkeypatch):
-    monkeypatch.delenv("PDFCOG_API_KEY", raising=False)
+def test_api_errors_and_bad_key(api):
     with pytest.raises(PDFCogError) as e:
         client(api).run("ocr", url="https://example.com/big.pdf")
     assert (e.value.status, e.value.code) == (413, "file_too_large")

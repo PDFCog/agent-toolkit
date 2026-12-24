@@ -1,0 +1,447 @@
+{
+ "maxPipelineSteps": 6,
+ "recipes": [
+  {
+   "id": "invoice-to-sheet",
+   "title": "Invoices to a spreadsheet, with a totals check",
+   "keywords": [
+    "invoice",
+    "invoices",
+    "sheet",
+    "sheets",
+    "spreadsheet",
+    "excel",
+    "csv",
+    "accounting",
+    "bookkeeping",
+    "expenses",
+    "bill",
+    "receipt"
+   ],
+   "summary": "Read each invoice PDF into fields and line items, check the totals to the cent, and add one row per invoice (rows that fail the check say Needs review).",
+   "steps": [
+    {
+     "operation": "parse-document",
+     "args": {
+      "templateId": "invoice"
+     },
+     "purpose": "Read invoice fields, line items and the totals check. No AI: the same file gives the same answer."
+    }
+   ],
+   "outside": [
+    "Get the invoice files: Gmail attachments, a Drive folder or a webhook (n8n, Zapier or your own code does this part).",
+    "Write rows to Google Sheets, Excel or your accounting tool (also done by the automation)."
+   ],
+   "checks": [
+    "checks.passed is true: totals match to the cent.",
+    "checks.passed is false or null: put the row aside for a person to review instead of trusting it."
+   ],
+   "confirm": [
+    "Before writing to the user's spreadsheet or accounting tool: say which sheet and which columns."
+   ]
+  },
+  {
+   "id": "einvoice",
+   "title": "Legally valid e-invoices (Factur-X, ZUGFeRD, XRechnung)",
+   "keywords": [
+    "einvoice",
+    "e-invoice",
+    "e-invoicing",
+    "factur-x",
+    "facturx",
+    "zugferd",
+    "xrechnung",
+    "en16931",
+    "en 16931",
+    "peppol",
+    "cii"
+   ],
+   "summary": "Check an invoice against the EN 16931 rules, write it as Cross Industry Invoice XML for a profile, attach the XML to a PDF/A-3 PDF, or read the invoice back out of an e-invoice PDF.",
+   "steps": [
+    {
+     "operation": "einvoice-validate",
+     "args": {
+      "profile": "xrechnung"
+     },
+     "purpose": "Check the invoice (JSON, XML or e-invoice PDF) and list every issue with its rule. Fix the issues before writing anything."
+    }
+   ],
+   "outside": [
+    "After a clean validation: pdf_einvoice_create writes the XML for the profile (factur-x-en16931, zugferd-en16931 or xrechnung), and pdf_einvoice_embed attaches it to a PDF/A-3 PDF (PDFCog does not convert a PDF to PDF/A-3 yet; it answers pdfa_base_required otherwise).",
+    "To read one back: pdf_einvoice_extract. An ordinary invoice PDF with no XML goes to parse-document instead.",
+    "Which profile the buyer needs (German public buyers: XRechnung; B2B Germany and France: ZUGFeRD or Factur-X) is the user's to confirm."
+   ],
+   "checks": [
+    "No issue with severity error remains.",
+    "PDFCog's rule set is the EN 16931 core subset, not the official schematron: tell the user a Peppol or tax-authority check may still apply."
+   ],
+   "confirm": [
+    "Before sending an e-invoice to a customer or portal: show the user the issues list and the profile."
+   ]
+  },
+  {
+   "id": "invoice-from-email",
+   "title": "Invoices arriving by email, read automatically",
+   "keywords": [
+    "gmail",
+    "email",
+    "mail",
+    "inbox",
+    "attachment",
+    "attachments",
+    "outlook",
+    "supplier"
+   ],
+   "summary": "Watch a mailbox for PDF attachments, classify each (invoice or not), read the invoices, and send the rows on.",
+   "steps": [
+    {
+     "operation": "classify-document",
+     "args": {},
+     "purpose": "Skip attachments that are not invoices (contracts, statements)."
+    },
+    {
+     "operation": "parse-document",
+     "args": {
+      "templateId": "invoice"
+     },
+     "purpose": "Read the invoice."
+    }
+   ],
+   "outside": [
+    "A Gmail or Outlook trigger that passes each PDF attachment (by public URL or as base64).",
+    "A destination step (Sheets, Airtable, accounting)."
+   ],
+   "checks": [
+    "Classify first, so non-invoices never reach the parser.",
+    "Keep the Needs review path for checks.passed not true."
+   ],
+   "confirm": [
+    "Before connecting the user's mailbox: which label or sender filter to watch."
+   ]
+  },
+  {
+   "id": "merge-and-compress",
+   "title": "Combine several PDFs into one small file",
+   "keywords": [
+    "merge",
+    "combine",
+    "join",
+    "compress",
+    "smaller",
+    "shrink",
+    "size",
+    "email size",
+    "upload limit"
+   ],
+   "summary": "Merge files in order, then compress the result so it fits an upload or email limit.",
+   "steps": [
+    {
+     "operation": "merge-any",
+     "args": {
+      "urls": [
+       "https://example.com/a.pdf",
+       "https://example.com/b.pdf"
+      ]
+     },
+     "purpose": "Merge PDFs (and images or Office files) into one PDF in the order given."
+    },
+    {
+     "operation": "compress",
+     "args": {},
+     "purpose": "Shrink the merged file."
+    }
+   ],
+   "outside": [],
+   "checks": [
+    "Compare bytes before and after; if compress made it larger keep the merged file."
+   ],
+   "confirm": []
+  },
+  {
+   "id": "scan-to-searchable",
+   "title": "Scanned PDFs to searchable, smaller files",
+   "keywords": [
+    "scan",
+    "scanned",
+    "ocr",
+    "searchable",
+    "image pdf",
+    "text layer"
+   ],
+   "summary": "Run OCR to add a text layer, then compress the result for storage.",
+   "steps": [
+    {
+     "operation": "ocr",
+     "args": {},
+     "purpose": "Add a searchable text layer."
+    },
+    {
+     "operation": "compress",
+     "args": {},
+     "purpose": "Reduce the size for storage."
+    }
+   ],
+   "outside": [
+    "Reading from and writing back to Drive or another store is done by the automation."
+   ],
+   "checks": [
+    "Run pdf_to_text on the result and confirm it returns text."
+   ],
+   "confirm": [
+    "Before replacing originals in the user's storage: write the result next to them instead."
+   ]
+  },
+  {
+   "id": "fill-and-protect",
+   "title": "Fill a form, flatten it and password-protect it",
+   "keywords": [
+    "form",
+    "fill",
+    "fillable",
+    "flatten",
+    "protect",
+    "password",
+    "encrypt",
+    "sign",
+    "contract",
+    "application"
+   ],
+   "summary": "Read the form's field names, fill them, flatten so the answers cannot be edited, then protect with a password.",
+   "steps": [
+    {
+     "operation": "fill-form",
+     "args": {
+      "fields": {
+       "FieldName": "value"
+      },
+      "flatten": true
+     },
+     "purpose": "Fill the fields and flatten them so the answers cannot be edited."
+    },
+    {
+     "operation": "protect",
+     "args": {
+      "password": "<password the user chose>"
+     },
+     "purpose": "Add the password."
+    }
+   ],
+   "outside": [
+    "First list the field names with pdf_form_fields (data, not a file) and map the user's values to them.",
+    "The password: ask the user for it, never invent one, and never print it back in a summary."
+   ],
+   "checks": [
+    "Open the result with pdf_form_fields: after flatten it should list no fields."
+   ],
+   "confirm": [
+    "Before filling: show the user which values go in which field."
+   ]
+  },
+  {
+   "id": "html-to-pdf-documents",
+   "title": "Generate PDFs from a saved template and data",
+   "keywords": [
+    "template",
+    "generate",
+    "html",
+    "certificate",
+    "report",
+    "quote",
+    "statement",
+    "letter",
+    "from data"
+   ],
+   "summary": "Save an HTML template once (Handlebars), then fill it with each record to make branded PDFs.",
+   "steps": [
+    {
+     "operation": "from-template",
+     "args": {
+      "templateId": "tpl_...",
+      "data": {
+       "name": "value"
+      }
+     },
+     "purpose": "Fill a saved template (templateId) with JSON data and print it."
+    }
+   ],
+   "outside": [
+    "Save the template first with save_template (the prompt build-a-document-template walks through it)."
+   ],
+   "checks": [
+    "Render one sample record and look at the result before running the batch."
+   ],
+   "confirm": [
+    "Before running a large batch: it uses one request per document."
+   ]
+  },
+  {
+   "id": "pdf-to-data",
+   "title": "Pull tables and text out of PDFs",
+   "keywords": [
+    "extract",
+    "table",
+    "tables",
+    "text",
+    "data",
+    "json",
+    "csv",
+    "xlsx",
+    "excel",
+    "read",
+    "parse"
+   ],
+   "summary": "Find tables and export them as CSV, XLSX or JSON, or extract the text.",
+   "steps": [
+    {
+     "operation": "find-tables",
+     "args": {},
+     "purpose": "Locate tables and read their rows, then export with to-csv, to-xlsx or to-json."
+    }
+   ],
+   "outside": [],
+   "checks": [
+    "A scan has no text layer: run ocr first (code no_text_layer says so)."
+   ],
+   "confirm": []
+  }
+ ],
+ "errors": {
+  "unauthorized": [
+   "The API key or sign-in was not accepted.",
+   "Reconnect the connector (sign in again) or create a key at https://pdfcog.com/dashboard/ and put it in the Authorization header as Bearer.",
+   "pdfcog_get_started"
+  ],
+  "forbidden_scope": [
+   "This key is not allowed to run that operation.",
+   "Create a key with access to it at https://pdfcog.com/dashboard/, or use a key with all operations.",
+   "pdfcog_get_started"
+  ],
+  "rate_limited": [
+   "The plan's request allowance for this hour or day is used up.",
+   "Wait for the retry time in the message, or change plan at https://pdfcog.com/pricing/. Plans are changed by the user, never from here.",
+   "pdfcog_get_started"
+  ],
+  "file_too_large": [
+   "The file is bigger than the plan allows (10 MiB inline).",
+   "Send a public url instead of base64, compress it first with pdf_compress, or split it with pdf_split.",
+   "pdf_compress"
+  ],
+  "too_many_pages": [
+   "The PDF has more pages than this operation reads.",
+   "Cut it with pdf_extract_pages or pdf_split and run the parts.",
+   "pdf_split"
+  ],
+  "no_text_layer": [
+   "The PDF is a scan: it has no text to read.",
+   "Run pdf_ocr first, then repeat the call on its result link.",
+   "pdf_ocr"
+  ],
+  "encrypted_pdf": [
+   "The PDF needs a password.",
+   "Ask the user for the password, then call pdf_unlock with it. Do not guess passwords.",
+   "pdf_unlock"
+  ],
+  "invalid_password": [
+   "The password was wrong.",
+   "Ask the user to check it and try again.",
+   "pdf_unlock"
+  ],
+  "unreadable_pdf": [
+   "The file looks damaged.",
+   "Try pdf_repair, then run the operation on the repaired file.",
+   "pdf_repair"
+  ],
+  "not_a_pdf": [
+   "The file is not a PDF.",
+   "For images use pdf_from_image; for Word, Excel or PowerPoint use pdf_from_office; for web pages pdf_from_url.",
+   "pdf_from_office"
+  ],
+  "signed_pdf": [
+   "The PDF has a digital signature and editing would break it.",
+   "Work on a copy; tell the user the signature will not survive an edit.",
+   "pdf_info"
+  ],
+  "url_unreachable": [
+   "PDFCog could not download the file from that address.",
+   "Check the link is public (no login, not expired) and starts with https. Or send the file inline as base64.",
+   "pdf_info"
+  ],
+  "wrong_host": [
+   "The address is not allowed (private or unusual host).",
+   "Use a public https address.",
+   "pdf_info"
+  ],
+  "job_expired": [
+   "The job's result is gone.",
+   "Run the operation again; result links last one hour by default.",
+   "pdfcog_get_started"
+  ],
+  "job_not_found": [
+   "No job has that id for this account.",
+   "Use the jobId exactly as a tool returned it.",
+   "pdf_job_status"
+  ],
+  "job_not_ready": [
+   "The job is still running.",
+   "Call pdf_job_status again in a few seconds.",
+   "pdf_job_status"
+  ],
+  "too_many_jobs": [
+   "Too many jobs are running at once.",
+   "Wait for one to finish (pdf_job_status), then retry.",
+   "pdf_job_status"
+  ],
+  "too_many_calls": [
+   "Too many tool calls are open at once on this account.",
+   "Wait for one to finish, then retry.",
+   "pdf_job_status"
+  ],
+  "timed_out": [
+   "The job took longer than the limit.",
+   "Split the file into parts (pdf_split) or lower the work (fewer pages, smaller images).",
+   "pdf_split"
+  ],
+  "processing_failed": [
+   "The file could not be processed.",
+   "Run pdf_info on it; if it opens, try pdf_repair first.",
+   "pdf_repair"
+  ],
+  "server_busy": [
+   "PDFCog is busy.",
+   "Retry in a few seconds.",
+   "pdfcog_get_started"
+  ],
+  "too_many_templates": [
+   "The plan's saved-template limit is reached.",
+   "Delete one in the dashboard, or reuse an existing template (list_templates).",
+   "list_templates"
+  ],
+  "template_not_found": [
+   "No saved template has that id.",
+   "Use list_templates and copy the templateId exactly.",
+   "list_templates"
+  ],
+  "template_too_large": [
+   "The template is bigger than the plan allows.",
+   "Remove embedded images (link them by https instead) and save again.",
+   "save_template"
+  ],
+  "invalid_json": [
+   "The request body was not valid JSON.",
+   "Check quotes and commas in the arguments.",
+   "pdfcog_plan_workflow"
+  ],
+  "invalid_pages": [
+   "The page range is not valid.",
+   "Use forms like 1-3,5 with pages that exist (check with pdf_info).",
+   "pdf_info"
+  ]
+ },
+ "statusHints": {
+  "401": "unauthorized",
+  "403": "forbidden_scope",
+  "404": "job_not_found",
+  "413": "file_too_large",
+  "429": "rate_limited"
+ }
+}
