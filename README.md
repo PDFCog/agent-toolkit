@@ -186,6 +186,7 @@ PDFCog plan; there is a free plan.
 
 ## Related
 
+- [**invoice-kit**](https://github.com/PDFCog/invoice-kit): our open-source TypeScript library for Factur-X, ZUGFeRD and XRechnung. It runs offline.
 - [**invoice-benchmark**](https://github.com/PDFCog/invoice-benchmark): how we test the invoice reader, with the data, a scorer and every miss.
 - [n8n node](https://github.com/ricksr/n8n-nodes-pdfcog) (`n8n-nodes-pdfcog` on npm).
 - Docs: <https://pdfcog.com/docs/> · Agent setup guide: <https://pdfcog.com/docs/ai-onboarding/>
