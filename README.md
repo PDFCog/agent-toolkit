@@ -178,6 +178,18 @@ Load [`tool-definitions/openai-tools-everyday.json`](tool-definitions/openai-too
 [`anthropic-tools-everyday.json`](tool-definitions/anthropic-tools-everyday.json) into your model call, and
 send each tool call to the REST API. [API reference](https://pdfcog.com/api-reference/).
 
+## Every PDFCog package is agent ready
+
+| Package | How an agent uses it |
+|---|---|
+| Hosted MCP server | `https://api.pdfcog.com/mcp`: every operation as a tool, files by link or base64. Best for clients that support remote servers. |
+| [`pdfcog`](https://pypi.org/project/pdfcog/) (Python, CLI) | `pdfcog mcp` runs a local MCP server that can also read files in one folder you choose. `pdfcog.ai` gives `anthropic_tools()`, `openai_tools()` and `run_tool()`; LangChain and LlamaIndex tools too. Needs `pdfcog` 0.3 or later. |
+| [`@pdfcog/invoice-kit`](https://github.com/PDFCog/invoice-kit) | `npx @pdfcog/invoice-kit mcp` serves `check_invoice`, `write_invoice_xml`, `read_invoice` and `embed_invoice_pdf` offline; `@pdfcog/invoice-kit/ai` has the same as tool definitions. Needs 0.2.0 or later. |
+| [`n8n-nodes-pdfcog`](https://github.com/ricksr/n8n-nodes-pdfcog) | Usable as an n8n AI Agent tool for text-driven operations; for files by link use n8n's MCP Client Tool with the hosted server. |
+
+The local servers do not replace the hosted one: use them when your client cannot reach a remote server, or when files
+live on your machine.
+
 ## What is not in here
 
 This repository holds the open client pieces. They call the hosted PDFCog API. The reading engine, the
